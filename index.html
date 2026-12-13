@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passinhos pela Bíblia: uma história da Bíblia por semana, em ordem</title>
+<meta name="description" content="Uma história da Bíblia por semana para crianças de 3 a 6 anos, em ordem, do jardim à Nova Jerusalém. Sem anúncio, sem chat, sem vídeo começando sozinho.">
+<link rel="icon" href="img/marca/simbolo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sol:#EDB13B; --sol2:#F8DFA0; --terra:#C8502F; --terra2:#F6DDD3; --turq:#1FA2A6; --turq2:#D5EFEF;
+  --tinta:#2B2A33; --suave:#5E5862; --creme:#FBF4E6; --quente:#FFFAF0; --branco:#FFFDF8;
+  --larg:1140px; --margem:clamp(18px,5vw,40px);
+  --sombra:0 2px 0 rgba(0,0,0,.06),0 14px 26px -16px rgba(40,20,10,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+section,details{scroll-margin-top:84px}
+body{margin:0;background:var(--creme);color:var(--tinta);font-family:Nunito,system-ui,sans-serif;font-size:18px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Grandstander,Nunito,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,6.2vw,50px);font-weight:900}
+h3{font-size:clamp(21px,3.4vw,26px);font-weight:800}
+p{margin:0}
+.wrap{max-width:var(--larg);margin:0 auto;padding:0 var(--margem)}
+.sec{position:relative;padding:clamp(58px,9vw,100px) 0 clamp(64px,9vw,104px)}
+.rasgo{position:absolute;left:0;right:0;top:-20px;width:100%;height:28px;display:block;pointer-events:none}
+.intro{font-size:clamp(18px,2.4vw,21px);max-width:38em;margin-top:14px}
+.fonte{font-size:13.5px;opacity:.8;margin-top:10px}
+.fonte a{color:inherit}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:16px;background:var(--sol);color:var(--tinta);font:900 19px/1.1 Nunito,sans-serif;cursor:pointer;box-shadow:0 5px 0 #B8801E;transition:transform .12s,box-shadow .12s;text-decoration:none;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #B8801E}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #B8801E}
+.btn.peq{min-height:44px;padding:0 18px;font-size:16px;border-radius:12px;box-shadow:0 4px 0 #B8801E}
+.btn.claro{background:var(--sol);color:var(--tinta)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(251,244,230,.95);backdrop-filter:blur(8px);border-bottom:2px solid rgba(38,36,51,.08)}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.topo img{height:36px;width:auto}
+
+/* B1 abertura */
+.hero{background:var(--creme);padding:clamp(34px,6vw,70px) 0 clamp(70px,9vw,110px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40px -10%;height:24%;background:var(--quente);clip-path:polygon(0 30%,8% 22%,17% 31%,28% 18%,39% 27%,50% 15%,61% 26%,72% 16%,83% 28%,93% 19%,100% 25%,100% 100%,0 100%);opacity:1}
+.hero .wrap{position:relative;display:grid;gap:30px;align-items:center}
+@media (min-width:980px){.hero .wrap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px}}
+.hero h1{font-size:clamp(40px,8.4vw,60px);font-weight:900}
+.hero h1 em{font-style:normal;color:#fff;background:var(--terra);padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.2}
+.hero .sub{font-size:clamp(18px,2.4vw,21px);margin-top:18px;max-width:31em;font-weight:600}
+.hero .acoes{margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.hero .acoes small{font-size:15.5px;font-weight:700}
+.hero .teste{font-weight:900;color:var(--tinta);text-underline-offset:4px;text-decoration-thickness:2px}
+.palco{position:relative;padding:14px 8px 10px}
+.folha-a,.folha-b{position:absolute;inset:6% 2% 10% 6%;border-radius:10px;transform:rotate(-4deg);background:var(--turq);box-shadow:var(--sombra)}
+.folha-b{transform:rotate(3deg);background:var(--terra);inset:10% 6% 4% 2%}
+.tablet{position:relative;background:#22222b;border-radius:34px;padding:16px;box-shadow:0 30px 50px -26px rgba(0,0,0,.7),inset 0 0 0 2px #3a3a44}
+.tela{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#000}
+.tela .cena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.tela .cena.on{opacity:1}
+.legenda{position:absolute;left:5%;right:5%;bottom:6%;background:rgba(255,253,248,.95);border-radius:12px;padding:8px 12px;font:800 clamp(14px,2.2vw,19px)/1.3 Nunito,sans-serif;text-align:center;color:var(--tinta)}
+.legenda span{border-radius:5px;padding:0 2px;transition:background .15s}
+.legenda span.dita{background:var(--sol)}
+.ouvir{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;border:0;border-radius:99px;background:var(--sol);color:var(--tinta);font:900 clamp(16px,2.4vw,20px) Nunito,sans-serif;padding:12px 22px;cursor:pointer;box-shadow:0 5px 0 #B8801E,0 10px 20px -8px rgba(0,0,0,.6);white-space:nowrap}
+.ouvir svg{width:24px;height:24px}
+.fita{position:absolute;top:-12px;left:42%;width:110px;height:30px;background:rgba(255,255,255,.65);transform:rotate(-4deg);z-index:2}
+.nota-palco{text-align:center;font-size:14.5px;font-weight:700;margin-top:12px;position:relative}
+
+/* B2 a verdade sobre a tela */
+.b2{background:var(--terra)}
+.b2 h2,.b2 .intro{color:#fff}
+.numeros{display:grid;gap:16px;margin-top:34px}
+@media (min-width:820px){.numeros{grid-template-columns:repeat(3,1fr)}}
+.num{background:var(--branco);border-radius:8px;padding:22px 22px 20px;box-shadow:var(--sombra);position:relative}
+.num:nth-child(1){transform:rotate(-1.2deg)}.num:nth-child(2){transform:rotate(.8deg)}.num:nth-child(3){transform:rotate(-.6deg)}
+.num b{display:block;font:900 clamp(46px,7vw,60px)/1 Grandstander,sans-serif;color:var(--terra)}
+.num p{font-weight:700;margin-top:8px}
+.num small{display:block;font-size:13.5px;color:var(--suave);margin-top:10px}
+.b2-fim{display:grid;gap:20px;align-items:center;margin-top:34px}
+@media (min-width:820px){.b2-fim{grid-template-columns:300px 1fr;gap:34px}}
+.b2-fim img{width:100%;max-width:300px;height:auto;border-radius:8px;box-shadow:var(--sombra);transform:rotate(-1.5deg)}
+.b2-fim p{color:#fff;font:800 clamp(21px,3vw,28px)/1.3 Grandstander,sans-serif;max-width:24em}
+
+/* B3 dores e respostas */
+.b3{background:var(--quente)}
+.b3-grade{display:grid;gap:26px;align-items:start;margin-top:34px}
+@media (min-width:900px){.b3-grade{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}.b3-grade .foto{position:sticky;top:90px}}
+.b3-grade .foto img{border-radius:6px;box-shadow:var(--sombra);transform:rotate(-1.5deg);width:100%;height:auto}
+.perguntas3{display:grid;gap:26px}
+.par{display:grid;gap:22px;align-items:center;margin-top:46px}
+@media (min-width:900px){.par{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:54px}.par.inv .foto{order:2}}
+.par .foto{position:relative}
+.par .foto img{border-radius:6px;box-shadow:var(--sombra);transform:rotate(-1.5deg);width:100%;height:auto}
+.par.inv .foto img{transform:rotate(1.5deg)}
+.dor{font:800 clamp(22px,3.2vw,27px)/1.15 Grandstander,sans-serif}
+.dor::before{content:"";display:block;width:54px;height:8px;border-radius:9px;background:var(--sol);margin-bottom:14px}
+.resp{margin-top:14px;background:var(--turq2);border-left:8px solid var(--turq);border-radius:4px 14px 14px 4px;padding:16px 18px;font-weight:700}
+.resp b{color:#147a7d}
+
+/* B4 como funciona */
+.b4{background:var(--turq);color:#fff}
+.trip{width:100%;height:auto;border-radius:10px;box-shadow:var(--sombra);margin-top:30px}
+.passos{display:grid;gap:16px;margin-top:20px}
+@media (min-width:880px){.passos{grid-template-columns:repeat(3,1fr)}}
+.passo{background:var(--branco);color:var(--tinta);border-radius:10px;overflow:hidden;box-shadow:var(--sombra)}
+.passo img{width:100%;aspect-ratio:16/10;object-fit:cover;height:auto}
+.passo .tx{padding:18px 20px 22px}
+.passo .quando{display:inline-block;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--terra);border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.passo p{margin-top:8px}
+
+/* B5 a ponte para Jesus */
+.b5{background:var(--creme);color:var(--tinta);overflow:hidden}
+.b5 .wrap{position:relative;display:grid;gap:30px;align-items:center}
+@media (min-width:920px){.b5 .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:54px}}
+.ponte{background:var(--branco);color:var(--tinta);border-radius:10px;padding:14px 14px 20px;box-shadow:var(--sombra);transform:rotate(1.2deg)}
+.ponte img{border-radius:6px;width:100%;aspect-ratio:4/3;object-fit:cover;height:auto}
+.ponte blockquote{margin:16px 6px 0;font:800 clamp(20px,2.8vw,25px)/1.25 Grandstander,sans-serif}
+.ponte blockquote span{background:var(--sol2);border-radius:6px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ponte small{display:block;margin:10px 6px 0;color:var(--suave);font-size:14px;font-weight:700}
+.fiel{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.fiel li{display:flex;gap:12px;align-items:flex-start;font-weight:700}
+.fiel li::before{content:"";flex:none;width:24px;height:24px;margin-top:2px;border-radius:50%;background:var(--sol) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23262433' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* B6 segurança */
+.b6{background:var(--terra);color:#fff}
+.b6-grade{display:grid;gap:26px;align-items:center;margin-top:30px}
+@media (min-width:900px){.b6-grade{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px}}
+.b6-grade > img{width:100%;height:auto;border-radius:10px;box-shadow:var(--sombra);transform:rotate(1.2deg)}
+.nao-tem{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:640px){.nao-tem{grid-template-columns:1fr 1fr}}
+.ticket{background:var(--branco);color:var(--tinta);border-radius:10px;padding:18px 18px 18px 76px;position:relative;box-shadow:var(--sombra);min-height:96px}
+.ticket::before{content:"";position:absolute;left:18px;top:20px;width:42px;height:42px;border-radius:12px;background:var(--turq) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l7.5 3v6c0 4.6-3.2 8.6-7.5 10-4.3-1.4-7.5-5.4-7.5-10v-6z' fill='white'/%3E%3Cpath d='M8.5 12l2.4 2.4 4.6-5' fill='none' stroke='%231FA2A6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat}
+.ticket b{display:block;font:800 21px/1.15 Grandstander,sans-serif}
+.ticket span{display:block;font-size:15.5px;margin-top:4px;color:var(--suave);font-weight:600}
+.b6 .extra{margin-top:18px;font-weight:800;font-size:18px}
+
+/* B7 juntos */
+.b7{background:var(--quente)}
+.juntos{display:grid;gap:26px;align-items:center;margin-top:10px}
+@media (min-width:920px){.juntos{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px}}
+.fotos-j img{border-radius:8px;box-shadow:var(--sombra);transform:rotate(-1.5deg);width:100%;max-width:460px;height:auto;margin:0 auto}
+.juntos ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.juntos li{background:var(--branco);border-radius:12px;padding:12px 16px;font-weight:700;box-shadow:0 8px 16px -14px rgba(0,0,0,.6)}
+.juntos li b{color:var(--terra)}
+
+/* B8 trilha */
+.b8{background:var(--turq);color:#fff}
+.mapa-rolagem{margin:34px calc(var(--margem) * -1) 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:0 var(--margem) 14px}
+.mapa{position:relative;min-width:1040px;max-width:var(--larg);margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:var(--sombra)}
+.mapa img{width:100%;height:auto;aspect-ratio:1376/768}
+.etapas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);pointer-events:none}
+.etapa{display:flex;flex-direction:column;align-items:center;padding-top:12px;scroll-snap-align:start}
+.etapa .tag{color:var(--tinta);background:var(--branco);border-radius:8px;padding:7px 9px 8px;box-shadow:0 6px 12px -8px rgba(0,0,0,.6);text-align:center;width:88%;transform:rotate(-1.5deg)}
+.etapa:nth-child(even) .tag{transform:rotate(1.5deg)}
+.etapa .tag b{display:block;font:900 14px/1 Grandstander,sans-serif;color:#fff;background:var(--terra);border-radius:99px;width:26px;height:26px;line-height:26px;margin:0 auto 5px}
+.etapa .tag span{display:block;font:800 14.5px/1.15 Nunito,sans-serif}
+.arraste{font-weight:800;font-size:15px;margin-top:6px;color:#fff}
+@media (min-width:1080px){.arraste{display:none}.mapa-rolagem{overflow:visible}}
+.turma{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font-weight:800;font-size:19px}
+.turma span{background:var(--sol);color:var(--tinta);border-radius:99px;padding:8px 16px}
+
+.lista54{color:var(--tinta);margin-top:20px;background:var(--branco);border-radius:14px;padding:0 20px;max-width:900px;box-shadow:0 10px 18px -16px rgba(0,0,0,.6)}
+.lista54 summary{cursor:pointer;padding:15px 0;font:800 18px Nunito,sans-serif;color:var(--terra)}
+.lista54 ol{margin:0;padding:0 0 18px 26px;columns:2 200px;column-gap:28px;font-size:16px;font-weight:600}
+.lista54 li{break-inside:avoid;margin:2px 0}
+
+/* B9 quem fez */
+.b9{background:var(--creme)}
+.quem{display:grid;gap:28px;align-items:center}
+@media (min-width:920px){.quem{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.polas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,26px)}
+.pola{margin:0;background:#fff;padding:10px 10px 14px;border-radius:4px;box-shadow:var(--sombra);transform:rotate(var(--g))}
+.pola img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.pola figcaption{font:800 clamp(13px,2.4vw,16px)/1.2 Grandstander,sans-serif;text-align:center;margin-top:8px}
+.quem .txt p+p{margin-top:12px}
+.assin{font:900 26px/1 Grandstander,sans-serif;color:var(--terra);margin-top:16px}
+
+/* B10 preço */
+.b10{background:var(--terra);color:#fff}
+.b10 h2{color:#fff}
+.preco{display:grid;gap:22px;margin-top:34px;align-items:start}
+@media (min-width:920px){.preco{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}}
+.cartao{background:var(--branco);color:var(--tinta);border-radius:16px;padding:26px 24px 24px;box-shadow:0 26px 40px -24px rgba(0,0,0,.6);position:relative}
+.cartao .parc{font:800 20px/1 Nunito,sans-serif}
+.cartao .valor{font:900 clamp(64px,11vw,92px)/1 Grandstander,sans-serif;color:var(--terra);margin:4px 0 2px;letter-spacing:-.02em}
+.cartao .valor small{font-size:.32em;color:var(--tinta);letter-spacing:0}
+.cartao .total{font-weight:800}
+.cartao .total span{display:block;font-weight:600;color:var(--suave);font-size:16px;margin-top:2px}
+.inclui{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:9px}
+.inclui li{display:flex;gap:10px;font-weight:700}
+.inclui li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--turq) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
+.cartao .btn{width:100%}
+.cartao .quando{text-align:center;font-size:15px;font-weight:700;margin-top:12px;color:var(--suave)}
+.porque{background:var(--sol);color:var(--tinta);border-radius:16px;padding:22px 22px;box-shadow:var(--sombra)}
+.porque h3{font-size:24px}
+.porque p{margin-top:8px;font-weight:700}
+.regras{background:rgba(255,255,255,.14);border-radius:16px;padding:20px 22px;margin-top:16px}
+.regras dl{margin:0;display:grid;gap:10px}
+.regras dt{font-weight:900}
+.regras dd{margin:0;font-size:16px}
+.vale{display:grid;gap:18px;align-items:center;margin-top:26px;background:var(--branco);color:var(--tinta);border-radius:16px;padding:20px 22px;box-shadow:var(--sombra)}
+@media (min-width:760px){.vale{grid-template-columns:auto 1fr;gap:26px}}
+.cupom{width:220px;background:var(--turq);color:#fff;border-radius:12px;padding:16px 18px;transform:rotate(-3deg);box-shadow:0 10px 18px -12px rgba(0,0,0,.7);border:3px dashed rgba(255,255,255,.7)}
+.cupom small{display:block;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.cupom b{display:block;font:900 22px/1.1 Grandstander,sans-serif;margin-top:4px}
+
+/* B11 perguntas */
+.b11{background:var(--quente)}
+.faq{display:grid;gap:12px;margin-top:30px;max-width:900px}
+.faq details{background:var(--branco);border-radius:14px;padding:0 20px;box-shadow:0 10px 18px -16px rgba(0,0,0,.6)}
+.faq summary{cursor:pointer;list-style:none;padding:17px 34px 17px 0;font:800 19px/1.25 Nunito,sans-serif;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font:900 28px/1 Grandstander,sans-serif;color:var(--terra)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px}
+
+/* B12 fim */
+.b12{background:var(--turq);color:#fff;text-align:center}
+.b12 h2{color:#fff;max-width:16em;margin:0 auto}
+.b12 p{max-width:32em;margin:16px auto 26px;font-size:20px;font-weight:700}
+.pes{display:flex;justify-content:center;gap:12px;margin-bottom:18px}
+.pes span{width:22px;height:30px;border-radius:50% 50% 45% 45%;background:var(--sol)}
+.pes span:nth-child(even){transform:translateY(-10px)}
+
+.rodape{background:var(--tinta);color:#E9E6F0;padding:28px 0 40px;font-size:15px}
+.rodape .wrap{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;justify-content:space-between}
+.rodape img{height:30px;width:auto;filter:brightness(0) invert(1)}
+.rodape nav{display:flex;gap:18px}
+.rodape a{color:#E9E6F0}
+
+dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 32px);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(30,20,40,.55)}
+.aviso{padding:26px 24px 22px;text-align:center}
+.aviso p{margin:10px 0 18px}
+
+
+/* tablet com o app dentro da página */
+.tela{background:#FBF4E6}
+.demo-inicio{position:absolute;inset:0}
+.demo-fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) brightness(1.02)}
+.demo-trilha{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 46%,rgba(255,253,248,.0) 0,rgba(255,253,248,.0) 30%,rgba(43,42,51,.18) 100%)}
+.demo-circulo{position:relative;width:clamp(96px,26%,170px);aspect-ratio:1;border-radius:50%;border:6px solid #fff;padding:0;overflow:visible;cursor:pointer;background:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.55);animation:pisca 1.6s ease-in-out infinite}
+.demo-circulo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.demo-n{position:absolute;top:-8px;right:-8px;width:38px;height:38px;border-radius:50%;background:var(--terra);color:#fff;font:900 20px/38px Grandstander,sans-serif;box-shadow:0 3px 0 #8f3720}
+@keyframes pisca{0%,100%{box-shadow:0 10px 24px -8px rgba(0,0,0,.55),0 0 0 0 rgba(237,177,59,.75)}50%{box-shadow:0 10px 24px -8px rgba(0,0,0,.55),0 0 0 14px rgba(237,177,59,0)}}
+.demo-nome{font:900 clamp(17px,2.6vw,24px)/1.1 Grandstander,sans-serif;color:var(--tinta);background:rgba(255,253,248,.95);border-radius:99px;padding:6px 16px}
+.demo-play{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--sol);color:var(--tinta);font:900 clamp(15px,2.2vw,19px) Nunito,sans-serif;padding:10px 20px;cursor:pointer;box-shadow:0 4px 0 #B8801E}
+.demo-play svg{width:20px;height:20px}
+.demo-app{position:absolute;inset:0;background:#FBF4E6}
+.demo-escala{position:absolute;left:0;top:0;width:1024px;height:640px;transform-origin:0 0}
+.demo-escala iframe{width:1024px;height:640px;border:0;display:block;background:#FBF4E6}
+.demo-voltaL{text-align:center;margin-top:10px;position:relative;min-height:0}.demo-volta{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;background:rgba(43,42,51,.85);color:#fff;font:800 13px Nunito,sans-serif;padding:6px 12px 6px 8px;cursor:pointer}
+.demo-volta svg{width:16px;height:16px}
+.demo-abas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;position:relative}
+@media (max-width:560px){.demo-abas{grid-template-columns:repeat(2,1fr)}}
+.demo-abas button{display:flex;flex-direction:column;align-items:stretch;gap:6px;border:2px solid transparent;border-radius:12px;background:#fff;padding:6px 6px 9px;cursor:pointer;font:900 14px/1.15 Nunito,sans-serif;color:var(--tinta);box-shadow:var(--sombra)}
+.demo-abas button img{width:100%;height:64px!important;max-height:64px;object-fit:cover;border-radius:8px;flex:none}
+.demo-abas button.on{border-color:var(--sol);box-shadow:0 0 0 3px rgba(237,177,59,.45),var(--sombra)}
+/* B2 destaque */
+.b2 h2 em{font-style:normal;background:var(--sol);color:var(--tinta);border-radius:6px;padding:0 6px}
+.b2-fim mark{background:var(--sol);color:var(--tinta);border-radius:6px;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* B3 esquema */
+.esq{display:grid;gap:22px;margin-top:30px}
+@media (min-width:880px){.esq{grid-template-columns:repeat(3,1fr);gap:26px}}
+.esq-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.esq-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;box-shadow:var(--sombra)}
+.esq-dor{position:relative;margin-top:-26px;background:#fff;border-radius:18px;padding:12px 16px;font:800 19px/1.25 Grandstander,sans-serif;box-shadow:var(--sombra);max-width:92%}
+.esq-seta{display:block;width:4px;height:30px;background:var(--terra);margin:8px 0 0;position:relative}
+.esq-seta::after{content:"";position:absolute;left:-8px;bottom:-10px;border:10px solid transparent;border-top-color:var(--terra)}
+.esq-resp{margin-top:14px;background:var(--turq);color:#fff;border-radius:99px;padding:10px 18px;font-weight:900;font-size:16.5px;line-height:1.3}
+/* B4 a conta */
+.conta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.conta-it{background:var(--branco);color:var(--tinta);border-radius:12px;padding:8px 8px 12px;width:min(30%,240px);min-width:150px;text-align:center;box-shadow:var(--sombra)}
+.conta-it img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.conta-it b{display:block;font:900 clamp(18px,2.6vw,24px)/1.1 Grandstander,sans-serif;margin-top:8px}
+.conta-it span{font-size:14px;font-weight:700}
+.conta-op{font:900 40px/1 Grandstander,sans-serif;color:var(--sol)}
+/* bloco dos jogos */
+.bj{background:var(--quente)}
+.jogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:28px}
+.jogo{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--sombra)}
+.jogo:nth-child(odd){transform:rotate(-.8deg)}.jogo:nth-child(even){transform:rotate(.7deg)}
+.jogo img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.jogo figcaption{padding:10px 12px 12px}
+.jogo b{display:block;font:900 18px/1.15 Grandstander,sans-serif}
+.jogo span{display:block;font-size:14.5px;color:var(--suave);margin-top:3px}
+.jogos-fim{text-align:center;margin-top:28px}
+/* B8 os meses */
+.mapa-banner{width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:12px;box-shadow:var(--sombra);margin-top:28px}
+.meses-rolagem{margin:18px calc(var(--margem) * -1) 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px var(--margem) 14px;scroll-snap-type:x proximity}
+.meses{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;min-width:max-content}
+.mes{background:rgba(255,255,255,.14);border-radius:12px;padding:10px;scroll-snap-align:start;min-width:150px}
+.mes h3{font:900 17px/1.1 Grandstander,sans-serif;color:var(--tinta);background:var(--sol);border-radius:99px;padding:6px 10px;text-align:center;margin-bottom:8px}
+.mes ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mes li{background:#fff;color:var(--tinta);border-radius:8px;padding:6px 8px;font:800 13.5px/1.2 Nunito,sans-serif;display:flex;gap:6px;align-items:center;box-shadow:0 4px 8px -6px rgba(0,0,0,.5)}
+.mes li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#fff;font:900 12px/22px Grandstander,sans-serif;text-align:center}
+.mes li.esp b{background:var(--sol);color:var(--tinta)}
+.esq-card img,.conta-it img,.jogo img{height:auto!important}
+@media (min-width:760px){.jogos{grid-template-columns:repeat(3,1fr);max-width:900px;margin-left:auto;margin-right:auto}}
+@media (max-width:600px){.conta{gap:4px;flex-wrap:nowrap}.conta-it{min-width:0;width:auto;flex:1 1 0;padding:6px 6px 8px}.conta-it b{font-size:16px}.conta-it span{font-size:12px}.conta-op{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><path id="borda" d="M0 28 L0 10.5 L13 11.5 L22 7.0 L50 7.3 L78 6.8 L106 9.0 L115 12.1 L124 9.4 L152 11.9 L180 7.7 L193 14.8 L221 19.3 L249 14.2 L258 19.7 L267 13.8 L280 10.1 L293 13.6 L321 10.3 L334 7.4 L362 14.9 L379 7.4 L388 13.9 L416 8.9 L444 12.0 L461 12.5 L483 11.1 L496 17.1 L509 7.1 L526 13.4 L543 16.2 L560 14.5 L569 7.7 L591 8.3 L608 8.1 L630 11.9 L639 16.7 L667 17.0 L684 10.8 L701 14.3 L729 17.2 L738 17.8 L755 12.6 L764 6.8 L781 15.1 L803 10.0 L825 18.4 L842 6.3 L864 11.0 L892 7.6 L901 9.1 L918 7.8 L931 11.6 L953 7.1 L975 11.6 L992 18.4 L1014 18.1 L1031 15.9 L1048 15.6 L1070 19.4 L1083 7.2 L1096 9.2 L1109 6.2 L1137 8.6 L1154 6.1 L1176 13.5 L1200 10.0 L1200 28 Z"/></defs>
+</svg>
+
+<header class="topo" data-bloco="B1" data-nome="Topo e abertura" data-dica="A chamada, a frase de baixo e o tablet onde a pessoa ouve a primeira história e joga dois joguinhos sem sair da página.">
+  <div class="wrap">
+    <img src="img/marca/logo-horizontal.svg" alt="Passinhos pela Bíblia" width="170" height="36">
+    <button type="button" class="btn peq" data-lista>Entrar na lista</button>
+  </div>
+</header>
+
+<main>
+<section class="sec hero" data-bloco="B1">
+  <div class="wrap">
+    <div>
+      <h1>Já que vai ter tela, que ela conte a <em>história de Deus</em> para o seu filho.</h1>
+      <p class="sub">Uma história da Bíblia por semana, narrada com carinho, e joguinhos da mesma história, para a criança de 3 a 6 anos viver com você. Do jardim à Nova Jerusalém, em ordem. Sem anúncio e sem o próximo vídeo começando sozinho.</p>
+      <div class="acoes">
+        <button type="button" class="btn" data-lista>Quero entrar na lista de espera</button>
+        <small>A venda abre em 25 de janeiro, às 20h. A turma começa junta em 1º de fevereiro.</small>
+        <a class="teste" href="#palco">Experimente aqui ao lado: a primeira história e dois joguinhos</a>
+      </div>
+    </div>
+    <div class="palco" id="palco">
+      <div class="folha-a"></div><div class="folha-b"></div>
+      <div class="tablet">
+        <span class="fita" aria-hidden="true"></span>
+        <div class="tela" id="tela">
+          <div class="demo-inicio" id="demoInicio">
+            <img class="demo-fundo" src="app/cenas/cn-cr-tudo.webp" alt="" width="929" height="649">
+            <div class="demo-trilha">
+              <button type="button" class="demo-circulo" data-abre="historia" aria-label="Abrir a primeira história: Deus cria tudo"><img src="app/cenas/cn-cr-luz.webp" alt="" width="1376" height="768"><span class="demo-n">1</span></button>
+              <p class="demo-nome">Deus cria tudo</p>
+              <button type="button" class="demo-play" data-abre="historia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Ouvir a história</button>
+            </div>
+          </div>
+          <div class="demo-app" id="demoApp" hidden>
+            <div class="demo-escala" id="demoEscala"><iframe id="demoFrame" title="O app Passinhos funcionando dentro da página" allow="autoplay; fullscreen" loading="lazy"></iframe></div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-voltaL"><button type="button" class="demo-volta" id="demoVolta" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar ao começo do tablet</button></p>
+      <div class="demo-abas" role="group" aria-label="Escolha o que abrir no tablet">
+        <button type="button" data-abre="historia"><img src="app/cenas/cn-cr-luz.webp" alt="" width="1376" height="768"><span>Ouvir a história</span></button>
+        <button type="button" data-abre="bolhas"><img src="img/jogo-bolhas.webp" alt="" width="640" height="400"><span>Estourar bolhas</span></button>
+        <button type="button" data-abre="onde-noe"><img src="img/jogo-onde.webp" alt="" width="640" height="400"><span>Onde está? Na arca</span></button>
+        <button type="button" data-abre="onde-criacao"><img src="app/cenas/onde-criacao.webp" alt="" width="1376" height="768"><span>Onde está? Na criação</span></button>
+      </div>
+      <p class="nota-palco">É o app de verdade: toque e brinque aqui mesmo, sem sair da página.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec b2" data-bloco="B2" data-nome="A verdade sobre a tela" data-dica="A chamada sobre a tela, os três números e a troca: a tela que já existe passa a contar uma história da Bíblia.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#C8502F"/></svg>
+  <div class="wrap">
+    <h2>Quase toda criança de 4 a 6 anos já vê de 2 a 3 horas de tela por dia. A pergunta é: <em>o que passa nela?</em></h2>
+    <div class="numeros">
+      <div class="num"><b>94 de 100</b><p>crianças de 4 a 6 anos usam tela todos os dias, por 2 a 3 horas.</p><small>Pesquisa Datafolha para a Fundação Maria Cecilia Souto Vidigal, 2025</small></div>
+      <div class="num"><b>1 hora</b><p>por dia é o máximo que a Sociedade Brasileira de Pediatria recomenda de 2 a 5 anos, com um adulto junto.</p><small>Sociedade Brasileira de Pediatria, 2024</small></div>
+      <div class="num"><b>22 de 100</b><p>adultos escolhem e acompanham o que a criança está vendo.</p><small>Pesquisa Datafolha para a Fundação Maria Cecilia Souto Vidigal, 2025</small></div>
+    </div>
+    <div class="b2-fim">
+      <img src="img/tela-x-historia.webp" alt="De um lado, uma criança sozinha diante de uma tela cheia de vídeos; do outro, mãe e filho vendo a arca de Noé sair do tablet" width="928" height="1152" loading="lazy">
+      <p>Com o Passinhos, a tela que já faz parte da rotina passa a <mark>contar uma história da Bíblia</mark>, com começo, meio e fim, para vocês ouvirem juntos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec b3" data-bloco="B3" data-nome="O que a gente ouve de pais" data-dica="As três dúvidas dos pais em esquema: o que eles dizem, uma seta e a resposta, com imagem e pouco texto.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#FFFAF0"/></svg>
+  <div class="wrap">
+    <h2>O que a gente ouve de pais</h2>
+    <div class="esq">
+      <div class="esq-card">
+        <img src="img/lp-biblia-grande.webp" alt="Mãe com uma Bíblia enorme no colo e o filho puxando a manga" width="1200" height="896" loading="lazy">
+        <p class="esq-dor">"Não sei por onde começar."</p>
+        <span class="esq-seta" aria-hidden="true"></span>
+        <p class="esq-resp">A história vem contada com palavras de criança.</p>
+      </div>
+      <div class="esq-card">
+        <img src="img/lp-trilha.webp" alt="O caminho de pezinhos pela Bíblia" width="1376" height="768" loading="lazy">
+        <p class="esq-dor">"O devocional começa e não dura."</p>
+        <span class="esq-seta" aria-hidden="true"></span>
+        <p class="esq-resp">Uma história por semana, do começo ao fim da Bíblia.</p>
+      </div>
+      <div class="esq-card">
+        <img src="img/tela-x-historia.webp" alt="Uma criança sozinha diante de uma tela cheia de vídeos" width="928" height="1152" loading="lazy" style="object-position:0 40%">
+        <p class="esq-dor">"É vídeo atrás de vídeo."</p>
+        <span class="esq-seta" aria-hidden="true"></span>
+        <p class="esq-resp">A história acaba e nada começa sozinho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec b4" data-bloco="B4" data-nome="Como funciona" data-dica="A conta da semana: história + joguinhos + conversa, com as imagens dos três momentos.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#1FA2A6"/></svg>
+  <div class="wrap">
+    <h2>Toda semana: história + joguinhos</h2>
+    <div class="conta" aria-label="História mais joguinhos mais conversa">
+      <div class="conta-it"><img src="app/cenas/cn-no-chuva.webp" alt="" width="1376" height="768" loading="lazy"><b>1 história</b><span>narrada</span></div>
+      <span class="conta-op">+</span>
+      <div class="conta-it"><img src="img/jogo-pares.webp" alt="" width="640" height="400" loading="lazy"><b>3 joguinhos</b><span>com as cenas dela</span></div>
+      <span class="conta-op">+</span>
+      <div class="conta-it"><img src="img/lp-semana3.webp" alt="" width="1376" height="768" loading="lazy" style="object-position:100% 50%"><b>1 conversa</b><span>em família</span></div>
+    </div>
+    <p class="intro">No celular ou no tablet, deitado. A criança não precisa saber ler.</p>
+    <img class="trip" src="img/lp-semana3.webp" alt="Três momentos: mãe e filho ouvindo a história no sofá, o filho brincando no tablet e os dois orando juntos" width="1376" height="768" loading="lazy">
+    <div class="passos">
+      <article class="passo"><div class="tx"><span class="quando">Começo da semana</span><h3>Vocês ouvem juntos</h3><p>Uma voz calma conta a história, a palavra dita se acende e a ilustração muda na hora em que a voz fala.</p></div></article>
+      <article class="passo"><div class="tx"><span class="quando">Logo depois</span><h3>Vocês brincam</h3><p>Três joguinhos com as cenas da mesma história: estourar, achar, montar. Errar não tem castigo, e a história fica na memória.</p></div></article>
+      <article class="passo"><div class="tx"><span class="quando">Meio da semana</span><h3>Vocês conversam e oram</h3><p>Uma pergunta para a família, o versículo da semana e uma oração curta. No fim, o carimbo "Lembrei!".</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec bj" data-bloco="B4J" data-nome="Os joguinhos" data-dica="O bloco novo dos jogos: os 9 joguinhos com telas reais do app e o convite para jogar no tablet do topo.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#FFFAF0"/></svg>
+  <div class="wrap">
+    <h2>A Bíblia que vira brincadeira</h2>
+    <p class="intro">Cada história tem 3 joguinhos com as cenas dela. E a área de jogos guarda todos, para brincar quando quiser.</p>
+    <div class="jogos"><figure class="jogo"><img src="img/jogo-bolhas.webp" alt="Tela do jogo Estoure as bolhas" width="640" height="400" loading="lazy"><figcaption><b>Estoure as bolhas</b><span>Só as que têm a figura pedida.</span></figcaption></figure><figure class="jogo"><img src="img/jogo-onde.webp" alt="Tela do jogo Onde está?" width="640" height="400" loading="lazy"><figcaption><b>Onde está?</b><span>Ache na cena o que a lista pede.</span></figcaption></figure><figure class="jogo"><img src="img/jogo-memoria.webp" alt="Tela do jogo Jogo da memória" width="640" height="400" loading="lazy"><figcaption><b>Jogo da memória</b><span>Vire duas cartas e ache os pares.</span></figcaption></figure><figure class="jogo"><img src="img/jogo-pares.webp" alt="Tela do jogo De dois em dois" width="640" height="400" loading="lazy"><figcaption><b>De dois em dois</b><span>Leve os bichinhos aos pares para a arca.</span></figcaption></figure><figure class="jogo"><img src="img/jogo-raspar.webp" alt="Tela do jogo Raspe e descubra" width="640" height="400" loading="lazy"><figcaption><b>Raspe e descubra</b><span>Esfregue o dedo e a cena aparece.</span></figcaption></figure><figure class="jogo"><img src="img/jogo-pontos.webp" alt="Tela do jogo Ligue os pontinhos" width="640" height="400" loading="lazy"><figcaption><b>Ligue os pontinhos</b><span>Do 1 ao 10, com o número falado.</span></figcaption></figure><figure class="jogo"><img src="img/jogo-quebra.webp" alt="Tela do jogo Quebra-cabeça" width="640" height="400" loading="lazy"><figcaption><b>Quebra-cabeça</b><span>4 ou 9 peças, com a cena da história.</span></figcaption></figure><figure class="jogo"><img src="img/jogo-torre.webp" alt="Tela do jogo A torre de tijolos" width="640" height="400" loading="lazy"><figcaption><b>A torre de tijolos</b><span>Solte o tijolo na hora certa.</span></figcaption></figure><figure class="jogo"><img src="img/jogo-labirinto.webp" alt="Tela do jogo O caminho certo" width="640" height="400" loading="lazy"><figcaption><b>O caminho certo</b><span>Leve a ovelhinha até a arca.</span></figcaption></figure></div>
+    <p class="jogos-fim"><a class="btn" href="#palco">Jogue agora no tablet lá de cima</a></p>
+  </div>
+</section>
+
+<section class="sec b5" data-bloco="B5" data-nome="Toda história leva até Jesus" data-dica="A ponte para Jesus com o exemplo real de Noé e o cuidado com a fidelidade à Bíblia.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#FBF4E6"/></svg>
+  <div class="wrap">
+    <div>
+      <h2>Seu filho conhece Noé. Mas sabe para onde a história aponta?</h2>
+      <p class="intro">Toda história do Passinhos termina numa ponte curta até Jesus. Assim a criança percebe, desde pequena, que a Bíblia inteira é uma história só.</p>
+      <ul class="fiel">
+        <li>Recontada em palavras simples, sem fugir do texto da Bíblia.</li>
+        <li>Revisada cinco vezes antes de chegar ao app.</li>
+        <li>Deus nunca aparece desenhado como uma pessoa.</li>
+        <li>Linha devocional, sem entrar no que separa as igrejas.</li>
+      </ul>
+    </div>
+    <figure class="ponte">
+      <img src="img/lp-ponte.webp" alt="Uma ponte de papel colorido sai da arca de Noé e atravessa o rio até uma cruz simples ao nascer do sol" width="1200" height="896" loading="lazy">
+      <blockquote><span>"Deus guardou Noé dentro da arca. E Deus mandou Jesus para salvar o seu povo."</span></blockquote>
+      <small>A ponte da história de Noé, palavra por palavra como no app.</small>
+    </figure>
+  </div>
+</section>
+
+<section class="sec b6" data-bloco="B6" data-nome="O que você não precisa vigiar" data-dica="A segurança que os pais querem: o que não existe dentro do app.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#C8502F"/></svg>
+  <div class="wrap">
+    <h2>O que você não vai precisar vigiar</h2>
+    <p class="intro">O Passinhos foi feito para você saber exatamente o que o seu filho está vendo.</p>
+    <div class="b6-grade">
+      <img src="img/lp-escudo.webp" alt="Uma criança feliz com o tablet dentro de uma cúpula verde de proteção, com as notificações e anúncios caindo do lado de fora" width="960" height="720" loading="lazy">
+      <div>
+        <ul class="nao-tem">
+          <li class="ticket"><b>Sem anúncio</b><span>Nenhuma propaganda, em nenhuma tela.</span></li>
+          <li class="ticket"><b>Nenhum vídeo começa sozinho</b><span>A história acaba e o app para.</span></li>
+          <li class="ticket"><b>Ninguém conversa com a criança</b><span>Não existe chat.</span></li>
+          <li class="ticket"><b>Nenhum link para fora</b><span>Nenhum botão leva a outro site ou app.</span></li>
+        </ul>
+        <p class="extra">E mais: nenhuma compra dentro do jogo, nenhum dado da criança, e funciona sem internet depois de aberto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec b7" data-bloco="B7" data-nome="Feito para usar junto" data-dica="O tempo juntos: a pergunta da família, a conversa e a família como complemento.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#FFFAF0"/></svg>
+  <div class="wrap juntos">
+    <div class="fotos-j"><img src="img/cavalinho.webp" alt="O jogo da memória grande na tela e, ao fundo, o filho de cavalinho nas costas do pai" width="928" height="1152" loading="lazy"></div>
+    <div>
+      <h2>Feito para usar junto, não para ocupar a criança.</h2>
+      <p class="intro">O melhor da história é o que vem depois dela: a conversa.</p>
+      <ul>
+        <li><b>Uma pergunta pronta</b> para vocês conversarem no fim de cada história.</li>
+        <li><b>O versículo da semana</b>, curto, para repetir junto.</li>
+        <li><b>Uma oração simples</b>, do tamanho de uma criança de 4 anos.</li>
+      </ul>
+      <p class="fonte">Num estudo nos Estados Unidos, crianças de 3 anos aprenderam mais palavras quando os pais conversavam com elas durante o vídeo (Strouse, O'Doherty e Troseth, 2013).</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec b8" data-bloco="B8" data-nome="A trilha do ano" data-dica="O mapa e os meses: cada mês em cima das suas histórias, de fevereiro de 2027 a janeiro de 2028.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#1FA2A6"/></svg>
+  <div class="wrap">
+    <h2>Um ano inteiro, do jardim à Nova Jerusalém</h2>
+    <p class="intro">54 histórias em ordem: uma história por semana; a cada mês abre o trecho seguinte.</p>
+  </div>
+  <div class="wrap">
+    <img class="mapa-banner" src="img/lp-trilha.webp" alt="Mapa de papel com um caminho de pezinhos passando por lugares da Bíblia" width="1376" height="768" loading="lazy">
+    <div class="meses-rolagem" tabindex="0" aria-label="As histórias mês a mês, role para o lado">
+      <div class="meses"><div class="mes"><h3>Fevereiro de 2027</h3><ol><li class=""><b>1</b>Deus cria tudo</li><li class=""><b>2</b>A primeira promessa</li><li class=""><b>3</b>Noé e a arca</li><li class=""><b>4</b>A torre de Babel</li></ol></div><div class="mes"><h3>Março</h3><ol><li class=""><b>5</b>Jó</li><li class=""><b>6</b>Abraão e as estrelas</li><li class=""><b>7</b>Deus vai prover</li><li class=""><b>8</b>José</li><li class=""><b>9</b>O cesto e a sarça</li><li class="esp"><b>★</b>Páscoa: Emaús</li></ol></div><div class="mes"><h3>Abril</h3><ol><li class=""><b>10</b>As pragas</li><li class=""><b>11</b>O mar se abre</li><li class=""><b>12</b>Maná e água</li><li class=""><b>13</b>Dez Mandamentos</li></ol></div><div class="mes"><h3>Maio</h3><ol><li class=""><b>14</b>A tenda de Deus</li><li class=""><b>15</b>A serpente de bronze</li><li class=""><b>16</b>Jericó</li><li class=""><b>17</b>Rute e Boaz</li><li class=""><b>18</b>Ana e Samuel</li></ol></div><div class="mes"><h3>Junho</h3><ol><li class=""><b>19</b>Davi é escolhido</li><li class=""><b>20</b>Davi e Golias</li><li class=""><b>21</b>Um lugar à mesa</li><li class=""><b>22</b>O Senhor é meu pastor</li></ol></div><div class="mes"><h3>Julho</h3><ol><li class=""><b>23</b>Salomão</li><li class=""><b>24</b>Elias no Carmelo</li><li class=""><b>25</b>Naamã</li><li class=""><b>26</b>Jonas</li></ol></div><div class="mes"><h3>Agosto</h3><ol><li class=""><b>27</b>Um menino nos nasceu</li><li class=""><b>28</b>Josias acha o livro</li><li class=""><b>29</b>O oleiro</li><li class=""><b>30</b>A fornalha</li><li class=""><b>31</b>Daniel e os leões</li></ol></div><div class="mes"><h3>Setembro</h3><ol><li class=""><b>32</b>Ester</li><li class=""><b>33</b>Neemias e o muro</li><li class=""><b>34</b>Zacarias e Maria</li><li class=""><b>35</b>Jesus nasce</li></ol></div><div class="mes"><h3>Outubro</h3><ol><li class=""><b>36</b>Os magos</li><li class=""><b>37</b>Jesus no templo</li><li class=""><b>38</b>Batismo</li><li class=""><b>39</b>Siga-me</li></ol></div><div class="mes"><h3>Novembro</h3><ol><li class=""><b>40</b>A tempestade acalma</li><li class=""><b>41</b>Pães e peixes</li><li class=""><b>42</b>O bom samaritano</li><li class=""><b>43</b>Perdidos e achados</li><li class=""><b>44</b>Lázaro</li></ol></div><div class="mes"><h3>Dezembro</h3><ol><li class=""><b>45</b>Deixem vir as crianças</li><li class=""><b>46</b>Zaqueu</li><li class=""><b>47</b>Hosana e a ceia</li><li class="esp"><b>★</b>Natal: o nome dele é Jesus</li><li class=""><b>48</b>A cruz</li></ol></div><div class="mes"><h3>Janeiro de 2028</h3><ol><li class=""><b>49</b>Ele ressuscitou!</li><li class=""><b>50</b>O Espírito vem</li><li class=""><b>51</b>Paulo e Silas</li><li class=""><b>52</b>Tudo novo</li></ol></div></div>
+    </div>
+    <p class="arraste">Arraste para o lado para ver o ano inteiro. ★ = especiais de Páscoa e Natal.</p>
+    <div class="turma"><span>1º de fevereiro</span>A turma começa junta, na Criação.</div>
+    <details class="lista54">
+      <summary>Ver as 54 histórias</summary>
+      <ol>
+        <li>Deus cria tudo</li><li>A primeira promessa</li><li>Noé e a arca</li><li>A torre de Babel</li><li>Jó: Deus cuida quando dói</li><li>Abraão e as estrelas</li><li>Deus vai prover</li><li>José: do poço ao palácio</li><li>O cesto e a sarça</li><li>As pragas e a Páscoa</li><li>O mar se abre</li><li>Maná e água da rocha</li><li>Os Dez Mandamentos</li><li>A tenda de Deus</li><li>A serpente de bronze</li><li>Raabe e Jericó</li><li>Rute e Boaz</li><li>Ana e Samuel</li><li>Davi é escolhido</li><li>Davi e Golias</li><li>Um lugar à mesa</li><li>O Senhor é o meu pastor</li><li>Salomão e o templo</li><li>Elias no Carmelo</li><li>Naamã é curado</li><li>Jonas</li><li>Um menino nos nasceu</li><li>Josias acha o livro</li><li>O oleiro</li><li>A fornalha ardente</li><li>Daniel e os leões</li><li>Ester, a rainha corajosa</li><li>Neemias e o muro</li><li>Zacarias e Maria</li><li>Jesus nasce em Belém</li><li>Os magos e a estrela</li><li>Jesus no templo</li><li>Batismo e tentação</li><li>Siga-me</li><li>A tempestade acalma</li><li>Pães e peixes</li><li>O bom samaritano</li><li>Perdidos e achados</li><li>Lázaro</li><li>Deixem vir as crianças</li><li>Zaqueu</li><li>Hosana e a ceia</li><li>A cruz</li><li>Ele ressuscitou!</li><li>O Espírito vem</li><li>Paulo encontra Jesus</li><li>A Nova Jerusalém</li><li>Especial de Natal: o nascimento de Jesus</li><li>Especial de Páscoa: o caminho de Emaús</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section class="sec b9" data-bloco="B9" data-nome="Quem fez" data-dica="A família real, cristã, por trás do Passinhos: a foto e a mesma cena em papel, sem texto embaixo.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#FBF4E6"/></svg>
+  <div class="wrap quem">
+    <div class="polas">
+      <figure class="pola" style="--g:-3deg"><img src="img/familia-real.webp" alt="A família de verdade em volta do bolo de 12 anos da Alice" width="800" height="1000" loading="lazy"><figcaption>A nossa família</figcaption></figure>
+      <figure class="pola" style="--g:2.5deg"><img src="img/familia-papel.webp" alt="A mesma cena em papel recortado" width="800" height="1000" loading="lazy"><figcaption>A mesma cena, em papel</figcaption></figure>
+    </div>
+    <div class="txt">
+      <h2>Feito por uma família cristã, para a sua.</h2>
+      <p class="assin">Renato e Camila</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec b10" id="preco" data-bloco="B10" data-nome="Preço e por que entrar agora" data-dica="O valor por mês em destaque, o total do ano, o que vem dentro, a turma e o vale-presente.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#C8502F"/></svg>
+  <div class="wrap">
+    <h2>Menos de R$ 2 por história</h2>
+    <div class="preco">
+      <div class="cartao">
+        <p class="parc">12x sem juros de</p>
+        <p class="valor">R$ 8,08<small> por mês</small></p>
+        <p class="total">R$ 97 por ano, no cartão<span>ou R$ 97 à vista no Pix</span></p>
+        <ul class="inclui">
+          <li>As 54 histórias: uma por semana; a cada mês abre o trecho seguinte</li>
+          <li>Joguinhos de cada história e a área de jogos</li>
+          <li>A pergunta da família, o versículo e a oração de toda semana</li>
+          <li>Todas as crianças da casa na mesma assinatura</li>
+          <li>7 dias para desistir e receber tudo de volta</li>
+        </ul>
+        <button type="button" class="btn" data-lista>Quero entrar na lista de espera</button>
+        <p class="quando">A venda abre em 25/01 às 20h e fecha em 31/01.</p>
+      </div>
+      <div>
+        <div class="porque">
+          <h3>Por que entrar agora</h3>
+          <p>A turma começa junta em 1º de fevereiro, na Criação. Quem entra nesta venda começa do começo, no mesmo passo das outras famílias.</p>
+        </div>
+        <div class="regras">
+          <dl>
+            <dt>Renovação</dt><dd>Depois de um ano, renova por R$ 97 no cartão. Você recebe um aviso 30 dias antes e cancela com um toque, quando quiser.</dd>
+            <dt>Desistência</dt><dd>Em até 7 dias da compra, você pede pelo mesmo lugar onde comprou e recebe o dinheiro de volta.</dd>
+            <dt>Onde usa</dt><dd>No celular ou no tablet, pelo navegador, com o ícone na tela como um app.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="vale">
+      <div class="cupom"><small>Vale-presente</small><b>Um ano de Passinhos</b></div>
+      <div><h3>Para avós, tios e padrinhos</h3><p>Pelo mesmo preço, você recebe um cartão com o nome da criança e um código para mandar aos pais pelo celular. Um presente que dura o ano inteiro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec b11" data-bloco="B11" data-nome="Perguntas dos pais" data-dica="As dúvidas e objeções, com respostas honestas.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#FFFAF0"/></svg>
+  <div class="wrap">
+    <h2>Perguntas que os pais fazem</h2>
+    <div class="faq">
+      <details><summary>Já tem história da Bíblia de graça no YouTube. Por que pagar?</summary><p>É verdade, e tem coisa boa de graça. A diferença do Passinhos é o caminho: 54 histórias em ordem, cada uma terminando em Jesus, sem anúncio e sem o próximo vídeo começando sozinho. Experimente a primeira história e dois joguinhos no tablet do topo desta página e compare.</p></details>
+      <details><summary>Eu estou tentando diminuir a tela. Isso não é mais tela?</summary><p>É tela, sim. A proposta é trocar parte da tela que já existe por uma história por semana, feita para ouvir junto. Não é um app para passar horas.</p></details>
+      <details><summary>Meu filho não para quieto. Ele vai prestar atenção?</summary><p>As histórias são curtas, com voz, imagem que muda e joguinhos no fim. Não dá para garantir a atenção de toda criança: por isso a primeira história está no tablet desta página, para vocês testarem juntos.</p></details>
+      <details><summary>Não tenho tempo.</summary><p>É uma história por semana, curtinha, que vira um momento de vocês dois: ouvir, brincar e conversar.</p></details>
+      <details><summary>É da linha da minha igreja?</summary><p>As histórias seguem o texto da Bíblia, em linguagem simples, numa linha devocional, sem entrar nos assuntos em que as igrejas discordam. Veja a lista das 54 histórias e a ponte de Noé nesta página antes de decidir.</p></details>
+      <details><summary>Meu filho tem 3 anos. Não é pequeno demais?</summary><p>O Passinhos foi feito para 3 a 6 anos e funciona melhor com um adulto do lado, conversando. O que fica é semente, não lição decorada.</p></details>
+      <details><summary>Precisa de internet?</summary><p>Para abrir a primeira vez e quando abre o trecho seguinte, a cada mês, sim. Depois disso, as histórias já abertas funcionam sem internet.</p></details>
+      <details><summary>Como cancelo a renovação?</summary><p>Com um toque, na área dos pais, a qualquer momento. Você também recebe um aviso 30 dias antes da renovação.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec b12" data-bloco="B12" data-nome="O convite final" data-dica="A última chamada para entrar na lista.">
+  <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#1FA2A6"/></svg>
+  <div class="wrap">
+    <h2>Guarde o lugar da sua família na turma de fevereiro</h2>
+    <p>Entre na lista e receba o aviso no dia em que a venda abrir.</p>
+    <button type="button" class="btn claro" data-lista>Quero entrar na lista de espera</button>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="img/marca/logo-horizontal.svg" alt="Passinhos pela Bíblia" width="150" height="32" loading="lazy">
+    <nav><a href="privacidade.html">Privacidade</a></nav>
+  </div>
+</footer>
+
+<dialog id="aviso" class="lista-dlg">
+  <div class="aviso" id="listaFechada">
+    <h3>Quase lá!</h3>
+    <p>As inscrições da lista de espera abrem em poucos dias. Volte logo: a venda abre em 25 de janeiro, às 20h.</p>
+    <form method="dialog"><button class="btn">Entendi</button></form>
+  </div>
+  <form class="aviso lista-form" id="listaForm" hidden novalidate>
+    <h3>Guarde o lugar da sua família</h3>
+    <p class="lf-sub">Avisamos você no dia em que a venda abrir.</p>
+    <label class="lf-rot" for="lfNome">Seu nome</label>
+    <input id="lfNome" name="nome" autocomplete="given-name" maxlength="80" required>
+    <div class="lf-tipo" role="radiogroup" aria-label="Como prefere receber o aviso">
+      <label><input type="radio" name="tipo" value="whatsapp" checked> WhatsApp</label>
+      <label><input type="radio" name="tipo" value="email"> E-mail</label>
+    </div>
+    <label class="lf-rot" for="lfContato" id="lfContatoRot">Seu WhatsApp com DDD</label>
+    <input id="lfContato" name="contato" inputmode="tel" autocomplete="tel" maxlength="120" required placeholder="(14) 99999-9999">
+    <label class="lf-ok"><input type="checkbox" id="lfOk"> <span>Aceito receber o aviso da abertura da venda e conteúdos do Passinhos. Posso sair quando quiser. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
+    <p class="lf-erro" id="lfErro" role="alert"></p>
+    <button class="btn" type="submit" id="lfEnviar">Quero entrar na lista</button>
+    <button class="lf-fechar" type="button" id="lfFechar">Agora não</button>
+  </form>
+  <div class="aviso" id="listaOk" hidden>
+    <h3>Seu lugar está guardado! 💛</h3>
+    <p>Que alegria ter a sua família com a gente. No dia 25 de janeiro, às 20h, você recebe o aviso. Até lá, aproveite as histórias e os joguinhos aqui da página com o seu pequeno.</p>
+    <form method="dialog"><button class="btn">Que bom!</button></form>
+  </div>
+</dialog>
+<style>
+.lista-form{text-align:left}.lista-form h3{text-align:center}.lf-sub{text-align:center;margin:6px 0 14px}
+.lf-rot{display:block;font-weight:800;font-size:15px;margin:10px 0 4px}
+.lista-form input[type=text],.lista-form input:not([type]),.lista-form input[inputmode]{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid #d9cdb6;border-radius:12px}
+.lf-tipo{display:flex;gap:14px;margin:12px 0 2px;font-weight:700}.lf-tipo label{display:flex;gap:6px;align-items:center}
+.lf-ok{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;font-size:14.5px;line-height:1.4}.lf-ok input{width:20px;height:20px;margin-top:2px;flex:none}
+.lf-erro{color:#B3261E;font-weight:700;font-size:14.5px;min-height:1.2em;margin:4px 0 8px}
+.lista-form .btn{width:100%}.lf-fechar{display:block;margin:10px auto 0;background:none;border:0;font:inherit;color:#6b655c;text-decoration:underline;cursor:pointer}
+</style>
+
+
+<script>
+(function(){
+  var dlg = document.getElementById('aviso');
+  // a barra fixa do topo não pode cobrir a pergunta que abriu
+  document.querySelectorAll('.faq details, .lista54').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open) return;
+      var topo = document.querySelector('.topo'); var h = topo ? topo.getBoundingClientRect().bottom : 0;
+      var r = d.getBoundingClientRect();
+      if (r.top < h + 8) window.scrollBy({ top: r.top - h - 12, behavior: 'instant' });
+    });
+  });
+  document.querySelectorAll('[data-lista]').forEach(function(b){
+    b.addEventListener('click', function(){ if (window.ListaEspera) ListaEspera.abre(); else if (dlg && dlg.showModal) dlg.showModal(); });
+  });
+  var BASE = 'app/licao.html';
+  var ROTA = { historia: '?dia=criacao&abertura=0', bolhas: '?game=bolhas&cena=criacao', 'onde-noe': '?game=onde&cena=noe', 'onde-criacao': '?game=onde&cena=criacao' };
+  var inicio = document.getElementById('demoInicio'), app = document.getElementById('demoApp'), frame = document.getElementById('demoFrame');
+  var escala = document.getElementById('demoEscala'), tela = document.getElementById('tela');
+  if (!frame) return;
+  var vigia = null;
+  function ajusta(){ var w = tela.clientWidth, h = tela.clientHeight; var s = Math.min(w / 1024, h / 640); escala.style.transform = 'scale(' + s + ')'; escala.style.left = ((w - 1024 * s) / 2) + 'px'; escala.style.top = ((h - 640 * s) / 2) + 'px'; }
+  if (window.ResizeObserver) new ResizeObserver(ajusta).observe(tela); window.addEventListener('resize', ajusta);
+  function marca(k){ document.querySelectorAll('.demo-abas button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-abre') === k); }); }
+  function volta(){ clearInterval(vigia); try { frame.contentWindow.document.querySelectorAll('audio').forEach(function(a){ a.pause(); }); } catch(e){} frame.src = 'about:blank'; app.hidden = true; inicio.hidden = false; document.getElementById('demoVolta').hidden = true; marca(''); }
+  // segura a pessoa dentro do tablet: esconde o que leva a outra tela e volta ao começo quando o app tenta ir para a trilha
+  function prende(){ var d; try { d = frame.contentWindow.document; } catch(e){ return; } if (!d || !d.body) return;
+    var st = d.createElement('style'); st.textContent = '#fechar,#gFecha,#gCenas,#gVolta,#pOutros,#abreGames,#instala,#instalaV,#cheia,#paisV,#adultoV{display:none!important}'; d.head.appendChild(st);
+    d.addEventListener('click', function(ev){ var a = ev.target.closest && ev.target.closest('a[href]'); if (a) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+    try { frame.contentWindow.open = function(){ return null; }; } catch(e){}
+    function limpa(){ var w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { if (/Parada\s*\d+\s*·\s*/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Parada\s*\d+\s*·\s*/g, ''); } }
+    limpa(); clearInterval(vigia);
+    vigia = setInterval(function(){ try { limpa(); var ini = d.getElementById('inicio'), gm = d.getElementById('games');
+      if ((ini && ini.classList.contains('on')) || (gm && gm.classList.contains('on') && !d.body.classList.contains('emgame'))) volta(); } catch(e){ clearInterval(vigia); } }, 400);
+  }
+  frame.addEventListener('load', function(){ if (frame.src.indexOf(BASE) >= 0) prende(); });
+  function abre(k){ if (!ROTA[k]) return; inicio.hidden = true; app.hidden = false; document.getElementById('demoVolta').hidden = false; ajusta(); marca(k); frame.src = BASE + ROTA[k]; }
+  document.querySelectorAll('[data-abre]').forEach(function(b){ b.addEventListener('click', function(){ abre(b.getAttribute('data-abre')); if (b.closest('.demo-abas') && window.innerWidth < 900) document.getElementById('palco').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+  document.getElementById('demoVolta').addEventListener('click', volta);
+})();
+</script>
+<script src="config.js"></script>
+<script src="lista.js"></script>
+</body>
+</html>

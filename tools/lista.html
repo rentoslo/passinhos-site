@@ -1,0 +1,37 @@
+<dialog id="aviso" class="lista-dlg">
+  <div class="aviso" id="listaFechada">
+    <h3>Quase lá!</h3>
+    <p>As inscrições da lista de espera abrem em poucos dias. Volte logo: a venda abre em 25 de janeiro, às 20h.</p>
+    <form method="dialog"><button class="btn">Entendi</button></form>
+  </div>
+  <form class="aviso lista-form" id="listaForm" hidden novalidate>
+    <h3>Guarde o lugar da sua família</h3>
+    <p class="lf-sub">Avisamos você no dia em que a venda abrir.</p>
+    <label class="lf-rot" for="lfNome">Seu nome</label>
+    <input id="lfNome" name="nome" autocomplete="given-name" maxlength="80" required>
+    <div class="lf-tipo" role="radiogroup" aria-label="Como prefere receber o aviso">
+      <label><input type="radio" name="tipo" value="whatsapp" checked> WhatsApp</label>
+      <label><input type="radio" name="tipo" value="email"> E-mail</label>
+    </div>
+    <label class="lf-rot" for="lfContato" id="lfContatoRot">Seu WhatsApp com DDD</label>
+    <input id="lfContato" name="contato" inputmode="tel" autocomplete="tel" maxlength="120" required placeholder="(14) 99999-9999">
+    <label class="lf-ok"><input type="checkbox" id="lfOk"> <span>Aceito receber o aviso da abertura da venda e conteúdos do Passinhos. Posso sair quando quiser. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
+    <p class="lf-erro" id="lfErro" role="alert"></p>
+    <button class="btn" type="submit" id="lfEnviar">Quero entrar na lista</button>
+    <button class="lf-fechar" type="button" id="lfFechar">Agora não</button>
+  </form>
+  <div class="aviso" id="listaOk" hidden>
+    <h3>Seu lugar está guardado! 💛</h3>
+    <p>Que alegria ter a sua família com a gente. No dia 25 de janeiro, às 20h, você recebe o aviso. Até lá, aproveite as histórias e os joguinhos aqui da página com o seu pequeno.</p>
+    <form method="dialog"><button class="btn">Que bom!</button></form>
+  </div>
+</dialog>
+<style>
+.lista-form{text-align:left}.lista-form h3{text-align:center}.lf-sub{text-align:center;margin:6px 0 14px}
+.lf-rot{display:block;font-weight:800;font-size:15px;margin:10px 0 4px}
+.lista-form input[type=text],.lista-form input:not([type]),.lista-form input[inputmode]{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid #d9cdb6;border-radius:12px}
+.lf-tipo{display:flex;gap:14px;margin:12px 0 2px;font-weight:700}.lf-tipo label{display:flex;gap:6px;align-items:center}
+.lf-ok{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;font-size:14.5px;line-height:1.4}.lf-ok input{width:20px;height:20px;margin-top:2px;flex:none}
+.lf-erro{color:#B3261E;font-weight:700;font-size:14.5px;min-height:1.2em;margin:4px 0 8px}
+.lista-form .btn{width:100%}.lf-fechar{display:block;margin:10px auto 0;background:none;border:0;font:inherit;color:#6b655c;text-decoration:underline;cursor:pointer}
+</style>

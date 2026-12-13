@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Política de privacidade · Passinhos pela Bíblia</title>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF4E6;color:#2B2A33;font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1,h2{font-family:Grandstander,cursive;line-height:1.15}h1{font-size:32px;margin:12px 0 6px}h2{font-size:21px;margin:26px 0 6px;color:#C8502F}
+a{color:#1A7F83}.voltar{display:inline-block;margin-bottom:6px;font-weight:800}.data{color:#6b655c;font-size:15px}
+.quem{background:#fff;border-radius:14px;padding:14px 16px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<a class="voltar" href="./">‹ Voltar para o Passinhos</a>
+<h1>Política de privacidade</h1>
+<p class="data">Versão de 13/12/2026 · lista de espera do Passinhos pela Bíblia</p>
+
+<h2>Em uma frase</h2>
+<p>Se você entrar na lista de espera, guardamos só o seu nome e o seu contato para avisar quando a venda abrir e mandar conteúdos do Passinhos. Você pode sair quando quiser.</p>
+
+<h2>Quais dados pedimos</h2>
+<p>Seu nome e um contato (WhatsApp ou e-mail, o que você escolher). Guardamos também a data da inscrição e de onde você chegou até a página (por exemplo, "Instagram"). Não pedimos nenhum dado do seu filho ou da sua filha.</p>
+
+<h2>Para que usamos</h2>
+<p>Para avisar você quando a venda abrir e para mandar conteúdos do Passinhos (histórias, novidades e dicas para viver a Bíblia em família). Não vendemos nem emprestamos os seus dados para ninguém.</p>
+
+<h2>Por que podemos usar</h2>
+<p>Porque você deu o seu consentimento, marcando a caixa no formulário (Lei Geral de Proteção de Dados, Lei 13.709/2018, art. 7º, inciso I). Sem essa caixa marcada, a inscrição não é feita.</p>
+
+<h2>Por quanto tempo guardamos</h2>
+<p>Até você pedir para sair, ou até 12 meses depois do lançamento, o que acontecer primeiro. Depois disso, apagamos.</p>
+
+<h2>Quem vê e onde fica</h2>
+<p>Só o responsável pelo Passinhos vê a lista. Os dados ficam guardados num banco de dados na nuvem (Supabase), que pode usar servidores fora do Brasil, com acesso protegido: quem visita a página consegue se inscrever, mas não consegue ler a lista.</p>
+
+<h2>Como sair ou mudar seus dados</h2>
+<p>Responda <b>SAIR</b> a qualquer mensagem nossa<span class="so-email">, ou escreva para o e-mail abaixo</span>. Você também pode pedir, de graça e quando quiser: para saber se temos dados seus, para ver quais são, para corrigir, para apagar e para retirar o consentimento (LGPD, art. 18). Se achar que algo não foi resolvido, você pode reclamar à Autoridade Nacional de Proteção de Dados (gov.br/anpd).</p>
+
+<div class="quem" id="quem" hidden>
+  <p><b>Responsável pelos dados:</b> <span id="qNome"></span><br><b>Contato:</b> <a id="qEmail" href="#"></a></p>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){ var C = window.PASSINHOS_CONFIG || {};
+  if (C.RESPONSAVEL && C.EMAIL) { document.getElementById('quem').hidden = false; document.getElementById('qNome').textContent = C.RESPONSAVEL; var a = document.getElementById('qEmail'); a.textContent = C.EMAIL; a.href = 'mailto:' + C.EMAIL; }
+  else document.querySelectorAll('.so-email').forEach(function(s){ s.hidden = true; });
+})();
+</script>
+</body>
+</html>
