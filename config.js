@@ -1,9 +1,7 @@
-// Liga a lista de espera. Enquanto RESPONSAVEL ou EMAIL estiverem vazios, o formulário NÃO aparece
-// (o botão diz que as inscrições abrem em poucos dias) e a política mostra só o texto geral.
-// SUPABASE_URL e SUPABASE_ANON: o endereço do banco e a chave pública (anon). NUNCA a service role.
+// COMPRAR_URL: o link de pagamento (Asaas). Vazio = os botões dizem que a compra abre em poucos dias.
+// RESPONSAVEL e EMAIL aparecem na política de privacidade. Nunca ponha chave secreta aqui.
 window.PASSINHOS_CONFIG = {
   RESPONSAVEL: 'Renato Slobodticov',
   EMAIL: '',
-  SUPABASE_URL: '',
-  SUPABASE_ANON: ''
+  COMPRAR_URL: ''
 };

@@ -18,28 +18,19 @@ a{color:#1A7F83}.voltar{display:inline-block;margin-bottom:6px;font-weight:800}.
 <main>
 <a class="voltar" href="./">‹ Voltar para o Passinhos</a>
 <h1>Política de privacidade</h1>
-<p class="data">Versão de 13/12/2026 · lista de espera do Passinhos pela Bíblia</p>
+<p class="data">Versão de 14/12/2026 · site do Passinhos pela Bíblia</p>
 
 <h2>Em uma frase</h2>
-<p>Se você entrar na lista de espera, guardamos só o seu nome e o seu contato para avisar quando a venda abrir e mandar conteúdos do Passinhos. Você pode sair quando quiser.</p>
+<p>Este site não pede nenhum dado seu nem do seu filho. Quando a compra abrir, esta página vai dizer, antes de você pagar, quais dados a compra usa e para quê.</p>
 
-<h2>Quais dados pedimos</h2>
-<p>Seu nome e um contato (WhatsApp ou e-mail, o que você escolher). Guardamos também a data da inscrição e de onde você chegou até a página (por exemplo, "Instagram"). Não pedimos nenhum dado do seu filho ou da sua filha.</p>
+<h2>O tablet de demonstração</h2>
+<p>A primeira história e os joguinhos do tablet funcionam dentro do seu próprio aparelho. O que a criança faz ali (estrelas, jogos ganhos) fica guardado só no navegador do seu aparelho, e você apaga limpando os dados do navegador. Nada disso é enviado para nós.</p>
 
-<h2>Para que usamos</h2>
-<p>Para avisar você quando a venda abrir e para mandar conteúdos do Passinhos (histórias, novidades e dicas para viver a Bíblia em família). Não vendemos nem emprestamos os seus dados para ninguém.</p>
+<h2>O que o seu navegador conta a outros sites</h2>
+<p>Para mostrar as letras da página, o seu navegador busca as fontes no Google Fonts, e para abrir o site ele passa pelo GitHub, que hospeda a página. Nessas buscas, esses serviços recebem o endereço de internet do seu aparelho, como acontece em quase todo site. Não usamos anúncio, nem ferramenta de rastreamento, nem análise de visitas.</p>
 
-<h2>Por que podemos usar</h2>
-<p>Porque você deu o seu consentimento, marcando a caixa no formulário (Lei Geral de Proteção de Dados, Lei 13.709/2018, art. 7º, inciso I). Sem essa caixa marcada, a inscrição não é feita.</p>
-
-<h2>Por quanto tempo guardamos</h2>
-<p>Até você pedir para sair, ou até 12 meses depois do lançamento, o que acontecer primeiro. Depois disso, apagamos.</p>
-
-<h2>Quem vê e onde fica</h2>
-<p>Só o responsável pelo Passinhos vê a lista. Os dados ficam guardados num banco de dados na nuvem (Supabase), que pode usar servidores fora do Brasil, com acesso protegido: quem visita a página consegue se inscrever, mas não consegue ler a lista.</p>
-
-<h2>Como sair ou mudar seus dados</h2>
-<p>Responda <b>SAIR</b> a qualquer mensagem nossa<span class="so-email">, ou escreva para o e-mail abaixo</span>. Você também pode pedir, de graça e quando quiser: para saber se temos dados seus, para ver quais são, para corrigir, para apagar e para retirar o consentimento (LGPD, art. 18). Se achar que algo não foi resolvido, você pode reclamar à Autoridade Nacional de Proteção de Dados (gov.br/anpd).</p>
+<h2>Seus direitos</h2>
+<p>Você pode pedir, de graça e quando quiser, para saber se temos dados seus, ver quais são, corrigir e apagar (Lei Geral de Proteção de Dados, Lei 13.709/2018, art. 18)<span class="so-email">, escrevendo para o e-mail abaixo</span>. Se achar que algo não foi resolvido, você pode reclamar à Autoridade Nacional de Proteção de Dados (gov.br/anpd).</p>
 
 <div class="quem" id="quem" hidden>
   <p><b>Responsável pelos dados:</b> <span id="qNome"></span><br><b>Contato:</b> <a id="qEmail" href="#"></a></p>
@@ -48,8 +39,10 @@ a{color:#1A7F83}.voltar{display:inline-block;margin-bottom:6px;font-weight:800}.
 <script src="config.js"></script>
 <script>
 (function(){ var C = window.PASSINHOS_CONFIG || {};
-  if (C.RESPONSAVEL && C.EMAIL) { document.getElementById('quem').hidden = false; document.getElementById('qNome').textContent = C.RESPONSAVEL; var a = document.getElementById('qEmail'); a.textContent = C.EMAIL; a.href = 'mailto:' + C.EMAIL; }
-  else document.querySelectorAll('.so-email').forEach(function(s){ s.hidden = true; });
+  if (C.RESPONSAVEL) { document.getElementById('quem').hidden = false; document.getElementById('qNome').textContent = C.RESPONSAVEL; }
+  var a = document.getElementById('qEmail');
+  if (C.EMAIL) { a.textContent = C.EMAIL; a.href = 'mailto:' + C.EMAIL; }
+  else { a.parentNode.removeChild(a.previousSibling); a.parentNode.removeChild(a.previousSibling); a.remove(); document.querySelectorAll('.so-email').forEach(function(s){ s.hidden = true; }); }
 })();
 </script>
 </body>

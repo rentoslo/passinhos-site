@@ -43,10 +43,9 @@ for a, b in troca: pag = pag.replace(a, b)
 # ---- o que só existe no site público ----
 pag = pag.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
 pag = pag.replace('<nav><a href="#em-breve">Privacidade</a><a href="#em-breve">Termos de uso</a></nav>', '<nav><a href="privacidade.html">Privacidade</a></nav>')
-i = pag.index('<dialog id="aviso">'); j = pag.index('</dialog>', i) + len('</dialog>')
-pag = pag[:i] + open(os.path.join(AQUI, 'tools', 'lista.html'), encoding='utf-8').read() + pag[j:]
-pag = pag.replace("b.addEventListener('click', function(){ if (dlg.showModal) dlg.showModal(); });", "b.addEventListener('click', function(){ if (window.ListaEspera) ListaEspera.abre(); else if (dlg && dlg.showModal) dlg.showModal(); });")
-pag = pag.replace('</body>', '<script src="config.js"></script>\n<script src="lista.js"></script>\n</body>', 1)
+# compra direta (14/12/2026): sem lista de espera; o link de pagamento vem de config.js (COMPRAR_URL)
+pag = pag.replace('A compra abre em poucos dias. Por enquanto, nenhum dado é coletado aqui.', 'A compra abre em poucos dias. Volte logo: a primeira história continua de graça no tablet desta página.')
+pag = pag.replace('</body>', '<script src="config.js"></script>' + chr(10) + '<script src="comprar.js"></script>' + chr(10) + '</body>', 1)
 open(os.path.join(AQUI, 'index.html'), 'w', encoding='utf-8').write(pag)
 resto = re.findall(r'/pages/[^"\'\s)]*', pag) + re.findall(r'/pages/[^"\'\s)]*', lic)
 print('caminhos /pages/ que sobraram:', resto or 'nenhum')

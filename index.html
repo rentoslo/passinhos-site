@@ -53,6 +53,9 @@ p{margin:0}
 .hero h1{font-size:clamp(40px,8.4vw,60px);font-weight:900}
 .hero h1 em{font-style:normal;color:#fff;background:var(--terra);padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.2}
 .hero .sub{font-size:clamp(18px,2.4vw,21px);margin-top:18px;max-width:31em;font-weight:600}
+.hero .selos{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hero .selos li{background:#fff;color:#2F6B3A;border:2px solid #4F7F45;border-radius:99px;padding:5px 12px 5px 30px;font:800 15px/1.2 Nunito,sans-serif;position:relative}
+.hero .selos li::before{content:"";position:absolute;left:10px;top:50%;width:13px;height:15px;margin-top:-7.5px;background:#4F7F45;clip-path:polygon(50% 0,100% 18%,100% 55%,50% 100%,0 55%,0 18%)}
 .hero .acoes{margin-top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .hero .acoes small{font-size:15.5px;font-weight:700}
 .hero .teste{font-weight:900;color:var(--tinta);text-underline-offset:4px;text-decoration-thickness:2px}
@@ -307,6 +310,7 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
 @media (min-width:760px){.jogos{grid-template-columns:repeat(3,1fr);max-width:900px;margin-left:auto;margin-right:auto}}
 @media (max-width:600px){.conta{gap:4px;flex-wrap:nowrap}.conta-it{min-width:0;width:auto;flex:1 1 0;padding:6px 6px 8px}.conta-it b{font-size:16px}.conta-it span{font-size:12px}.conta-op{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.demo-volta[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -317,7 +321,7 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
 <header class="topo" data-bloco="B1" data-nome="Topo e abertura" data-dica="A chamada, a frase de baixo e o tablet onde a pessoa ouve a primeira história e joga dois joguinhos sem sair da página.">
   <div class="wrap">
     <img src="img/marca/logo-horizontal.svg" alt="Passinhos pela Bíblia" width="170" height="36">
-    <button type="button" class="btn peq" data-lista>Entrar na lista</button>
+    <button type="button" class="btn peq" data-comprar>Comprar</button>
   </div>
 </header>
 
@@ -325,12 +329,13 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
 <section class="sec hero" data-bloco="B1">
   <div class="wrap">
     <div>
-      <h1>Já que vai ter tela, que ela conte a <em>história de Deus</em> para o seu filho.</h1>
-      <p class="sub">Uma história da Bíblia por semana, narrada com carinho, e joguinhos da mesma história, para a criança de 3 a 6 anos viver com você. Do jardim à Nova Jerusalém, em ordem. Sem anúncio e sem o próximo vídeo começando sozinho.</p>
+      <h1>Ensinar a <em>Bíblia</em> ao seu filho pode ser o momento favorito de vocês dois.</h1>
+      <p class="sub">Uma história da Bíblia por semana, narrada com carinho, e joguinhos da mesma história, para a criança de 3 a 6 anos viver junto com você. Do jardim à Nova Jerusalém, em ordem.</p>
+      <ul class="selos" aria-label="Um app seguro para a criança"><li>Sem anúncio</li><li>Sem chat com estranhos</li><li>Sem link para fora</li><li>Nenhum vídeo começa sozinho</li></ul>
       <div class="acoes">
-        <button type="button" class="btn" data-lista>Quero entrar na lista de espera</button>
-        <small>A venda abre em 25 de janeiro, às 20h. A turma começa junta em 1º de fevereiro.</small>
-        <a class="teste" href="#palco">Experimente no tablet: a primeira história e dois joguinhos</a>
+        <button type="button" class="btn" data-comprar>Quero o Passinhos</button>
+        <small>R$ 97 por ano, em até 12x de R$ 8,08. A criança começa no dia da compra.</small>
+        <a class="teste" href="#palco">Experimente de graça no tablet: a primeira história e dois joguinhos</a>
       </div>
     </div>
     <div class="palco" id="palco">
@@ -458,11 +463,11 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
   </div>
 </section>
 
-<section class="sec b6" data-bloco="B6" data-nome="O que você não precisa vigiar" data-dica="A segurança que os pais querem: o que não existe dentro do app.">
+<section class="sec b6" data-bloco="B6" data-nome="Um lugar seguro" data-dica="A segurança que os pais querem: o que não existe dentro do app.">
   <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#C8502F"/></svg>
   <div class="wrap">
-    <h2>O que você não vai precisar vigiar</h2>
-    <p class="intro">O Passinhos foi feito para você saber exatamente o que o seu filho está vendo.</p>
+    <h2>Um lugar seguro para o seu filho</h2>
+    <p class="intro">O Passinhos foi feito para você saber exatamente o que o seu filho está vendo, do começo ao fim.</p>
     <div class="b6-grade">
       <img src="img/lp-escudo.webp" alt="Uma criança feliz com o tablet dentro de uma cúpula verde de proteção, com as notificações e anúncios caindo do lado de fora" width="960" height="720" loading="lazy">
       <div>
@@ -472,7 +477,7 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
           <li class="ticket"><b>Ninguém conversa com a criança</b><span>Não existe chat.</span></li>
           <li class="ticket"><b>Nenhum link para fora</b><span>Nenhum botão leva a outro site ou app.</span></li>
         </ul>
-        <p class="extra">E mais: nenhuma compra dentro do jogo, nenhum dado da criança, e funciona sem internet depois de aberto.</p>
+        <p class="extra">E mais: nenhuma compra dentro do jogo, nenhum dado da criança, os ajustes ficam numa área só dos adultos, com trava, e funciona sem internet depois de aberto.</p>
       </div>
     </div>
   </div>
@@ -495,19 +500,19 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
   </div>
 </section>
 
-<section class="sec b8" data-bloco="B8" data-nome="A trilha do ano" data-dica="O mapa e os meses: cada mês em cima das suas histórias, de fevereiro de 2027 a janeiro de 2028.">
+<section class="sec b8" data-bloco="B8" data-nome="A trilha do ano" data-dica="O mapa e os meses: cada mês em cima das suas histórias, contando do dia em que a família começa.">
   <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#1FA2A6"/></svg>
   <div class="wrap">
     <h2>Um ano inteiro, do jardim à Nova Jerusalém</h2>
-    <p class="intro">54 histórias em ordem: uma história por semana; a cada mês abre o trecho seguinte.</p>
+    <p class="intro">54 histórias em ordem: uma história nova por semana, contando do dia em que a sua família começa.</p>
   </div>
   <div class="wrap">
     <img class="mapa-banner" src="img/lp-trilha.webp" alt="Mapa de papel com um caminho de pezinhos passando por lugares da Bíblia" width="1376" height="768" loading="lazy">
     <div class="meses-rolagem" tabindex="0" aria-label="As histórias mês a mês, role para o lado">
-      <div class="meses"><div class="mes"><h3>Fevereiro de 2027</h3><ol><li class=""><b>1</b>Deus cria tudo</li><li class=""><b>2</b>A primeira promessa</li><li class=""><b>3</b>Noé e a arca</li><li class=""><b>4</b>A torre de Babel</li></ol></div><div class="mes"><h3>Março</h3><ol><li class=""><b>5</b>Jó</li><li class=""><b>6</b>Abraão e as estrelas</li><li class=""><b>7</b>Deus vai prover</li><li class=""><b>8</b>José</li><li class=""><b>9</b>O cesto e a sarça</li><li class="esp"><b>★</b>Páscoa: Emaús</li></ol></div><div class="mes"><h3>Abril</h3><ol><li class=""><b>10</b>As pragas</li><li class=""><b>11</b>O mar se abre</li><li class=""><b>12</b>Maná e água</li><li class=""><b>13</b>Dez Mandamentos</li></ol></div><div class="mes"><h3>Maio</h3><ol><li class=""><b>14</b>A tenda de Deus</li><li class=""><b>15</b>A serpente de bronze</li><li class=""><b>16</b>Jericó</li><li class=""><b>17</b>Rute e Boaz</li><li class=""><b>18</b>Ana e Samuel</li></ol></div><div class="mes"><h3>Junho</h3><ol><li class=""><b>19</b>Davi é escolhido</li><li class=""><b>20</b>Davi e Golias</li><li class=""><b>21</b>Um lugar à mesa</li><li class=""><b>22</b>O Senhor é meu pastor</li></ol></div><div class="mes"><h3>Julho</h3><ol><li class=""><b>23</b>Salomão</li><li class=""><b>24</b>Elias no Carmelo</li><li class=""><b>25</b>Naamã</li><li class=""><b>26</b>Jonas</li></ol></div><div class="mes"><h3>Agosto</h3><ol><li class=""><b>27</b>Um menino nos nasceu</li><li class=""><b>28</b>Josias acha o livro</li><li class=""><b>29</b>O oleiro</li><li class=""><b>30</b>A fornalha</li><li class=""><b>31</b>Daniel e os leões</li></ol></div><div class="mes"><h3>Setembro</h3><ol><li class=""><b>32</b>Ester</li><li class=""><b>33</b>Neemias e o muro</li><li class=""><b>34</b>Zacarias e Maria</li><li class=""><b>35</b>Jesus nasce</li></ol></div><div class="mes"><h3>Outubro</h3><ol><li class=""><b>36</b>Os magos</li><li class=""><b>37</b>Jesus no templo</li><li class=""><b>38</b>Batismo</li><li class=""><b>39</b>Siga-me</li></ol></div><div class="mes"><h3>Novembro</h3><ol><li class=""><b>40</b>A tempestade acalma</li><li class=""><b>41</b>Pães e peixes</li><li class=""><b>42</b>O bom samaritano</li><li class=""><b>43</b>Perdidos e achados</li><li class=""><b>44</b>Lázaro</li></ol></div><div class="mes"><h3>Dezembro</h3><ol><li class=""><b>45</b>Deixem vir as crianças</li><li class=""><b>46</b>Zaqueu</li><li class=""><b>47</b>Hosana e a ceia</li><li class="esp"><b>★</b>Natal: o nome dele é Jesus</li><li class=""><b>48</b>A cruz</li></ol></div><div class="mes"><h3>Janeiro de 2028</h3><ol><li class=""><b>49</b>Ele ressuscitou!</li><li class=""><b>50</b>O Espírito vem</li><li class=""><b>51</b>Paulo e Silas</li><li class=""><b>52</b>Tudo novo</li></ol></div></div>
+      <div class="meses"><div class="mes"><h3>1º mês</h3><ol><li class=""><b>1</b>Deus cria tudo</li><li class=""><b>2</b>A primeira promessa</li><li class=""><b>3</b>Noé e a arca</li><li class=""><b>4</b>A torre de Babel</li></ol></div><div class="mes"><h3>2º mês</h3><ol><li class=""><b>5</b>Jó</li><li class=""><b>6</b>Abraão e as estrelas</li><li class=""><b>7</b>Deus vai prover</li><li class=""><b>8</b>José</li><li class=""><b>9</b>O cesto e a sarça</li><li class="esp"><b>★</b>Páscoa: Emaús</li></ol></div><div class="mes"><h3>3º mês</h3><ol><li class=""><b>10</b>As pragas</li><li class=""><b>11</b>O mar se abre</li><li class=""><b>12</b>Maná e água</li><li class=""><b>13</b>Dez Mandamentos</li></ol></div><div class="mes"><h3>4º mês</h3><ol><li class=""><b>14</b>A tenda de Deus</li><li class=""><b>15</b>A serpente de bronze</li><li class=""><b>16</b>Jericó</li><li class=""><b>17</b>Rute e Boaz</li><li class=""><b>18</b>Ana e Samuel</li></ol></div><div class="mes"><h3>5º mês</h3><ol><li class=""><b>19</b>Davi é escolhido</li><li class=""><b>20</b>Davi e Golias</li><li class=""><b>21</b>Um lugar à mesa</li><li class=""><b>22</b>O Senhor é meu pastor</li></ol></div><div class="mes"><h3>6º mês</h3><ol><li class=""><b>23</b>Salomão</li><li class=""><b>24</b>Elias no Carmelo</li><li class=""><b>25</b>Naamã</li><li class=""><b>26</b>Jonas</li></ol></div><div class="mes"><h3>7º mês</h3><ol><li class=""><b>27</b>Um menino nos nasceu</li><li class=""><b>28</b>Josias acha o livro</li><li class=""><b>29</b>O oleiro</li><li class=""><b>30</b>A fornalha</li><li class=""><b>31</b>Daniel e os leões</li></ol></div><div class="mes"><h3>8º mês</h3><ol><li class=""><b>32</b>Ester</li><li class=""><b>33</b>Neemias e o muro</li><li class=""><b>34</b>Zacarias e Maria</li><li class=""><b>35</b>Jesus nasce</li></ol></div><div class="mes"><h3>9º mês</h3><ol><li class=""><b>36</b>Os magos</li><li class=""><b>37</b>Jesus no templo</li><li class=""><b>38</b>Batismo</li><li class=""><b>39</b>Siga-me</li></ol></div><div class="mes"><h3>10º mês</h3><ol><li class=""><b>40</b>A tempestade acalma</li><li class=""><b>41</b>Pães e peixes</li><li class=""><b>42</b>O bom samaritano</li><li class=""><b>43</b>Perdidos e achados</li><li class=""><b>44</b>Lázaro</li></ol></div><div class="mes"><h3>11º mês</h3><ol><li class=""><b>45</b>Deixem vir as crianças</li><li class=""><b>46</b>Zaqueu</li><li class=""><b>47</b>Hosana e a ceia</li><li class="esp"><b>★</b>Natal: o nome dele é Jesus</li><li class=""><b>48</b>A cruz</li></ol></div><div class="mes"><h3>12º mês</h3><ol><li class=""><b>49</b>Ele ressuscitou!</li><li class=""><b>50</b>O Espírito vem</li><li class=""><b>51</b>Paulo e Silas</li><li class=""><b>52</b>Tudo novo</li></ol></div></div>
     </div>
     <p class="arraste">Arraste para o lado para ver o ano inteiro. ★ = especiais de Páscoa e Natal.</p>
-    <div class="turma"><span>1º de fevereiro</span>A turma começa junta, na Criação.</div>
+    <div class="turma"><span>No dia da compra</span>A sua família começa na Criação.</div>
     <details class="lista54">
       <summary>Ver as 54 histórias</summary>
       <ol>
@@ -531,7 +536,7 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
   </div>
 </section>
 
-<section class="sec b10" id="preco" data-bloco="B10" data-nome="Preço e por que entrar agora" data-dica="O valor por mês em destaque, o total do ano, o que vem dentro, a turma e o vale-presente.">
+<section class="sec b10" id="preco" data-bloco="B10" data-nome="Preço" data-dica="O valor por mês em destaque, o total do ano, o que vem dentro, quando começa e o vale-presente.">
   <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#C8502F"/></svg>
   <div class="wrap">
     <h2>Menos de R$ 2 por história</h2>
@@ -541,19 +546,19 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
         <p class="valor">R$ 8,08<small> por mês</small></p>
         <p class="total">R$ 97 por ano, no cartão<span>ou R$ 97 à vista no Pix</span></p>
         <ul class="inclui">
-          <li>As 54 histórias: uma por semana; a cada mês abre o trecho seguinte</li>
+          <li>As 54 histórias, uma nova por semana a partir do dia da compra</li>
           <li>Joguinhos de cada história e a área de jogos</li>
           <li>A pergunta da família, o versículo e a oração de toda semana</li>
           <li>Todas as crianças da casa na mesma assinatura</li>
           <li>7 dias para desistir e receber tudo de volta</li>
         </ul>
-        <button type="button" class="btn" data-lista>Quero entrar na lista de espera</button>
-        <p class="quando">A venda abre em 25/01 às 20h e fecha em 31/01.</p>
+        <button type="button" class="btn" data-comprar>Quero o Passinhos</button>
+        <p class="quando">A criança começa no mesmo dia da compra.</p>
       </div>
       <div>
         <div class="porque">
-          <h3>Por que entrar agora</h3>
-          <p>A turma começa junta em 1º de fevereiro, na Criação. Quem entra nesta venda começa do começo, no mesmo passo das outras famílias.</p>
+          <h3>Por que começar agora</h3>
+          <p>Começando hoje, vocês ouvem a Criação ainda esta semana e seguem juntos, uma história por semana, até a Nova Jerusalém.</p>
         </div>
         <div class="regras">
           <dl>
@@ -582,18 +587,18 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
       <details><summary>Não tenho tempo.</summary><p>É uma história por semana, curtinha, que vira um momento de vocês dois: ouvir, brincar e conversar.</p></details>
       <details><summary>É da linha da minha igreja?</summary><p>As histórias seguem o texto da Bíblia, em linguagem simples, numa linha devocional, sem entrar nos assuntos em que as igrejas discordam. Veja a lista das 54 histórias e a ponte de Noé nesta página antes de decidir.</p></details>
       <details><summary>Meu filho tem 3 anos. Não é pequeno demais?</summary><p>O Passinhos foi feito para 3 a 6 anos e funciona melhor com um adulto do lado, conversando. O que fica é semente, não lição decorada.</p></details>
-      <details><summary>Precisa de internet?</summary><p>Para abrir a primeira vez e quando abre o trecho seguinte, a cada mês, sim. Depois disso, as histórias já abertas funcionam sem internet.</p></details>
+      <details><summary>Precisa de internet?</summary><p>Para abrir a primeira vez e quando chega a história nova da semana, sim. Depois disso, as histórias já abertas funcionam sem internet.</p></details>
       <details><summary>Como cancelo a renovação?</summary><p>Com um toque, na área dos pais, a qualquer momento. Você também recebe um aviso 30 dias antes da renovação.</p></details>
     </div>
   </div>
 </section>
 
-<section class="sec b12" data-bloco="B12" data-nome="O convite final" data-dica="A última chamada para entrar na lista.">
+<section class="sec b12" data-bloco="B12" data-nome="O convite final" data-dica="A última chamada para comprar.">
   <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#1FA2A6"/></svg>
   <div class="wrap">
-    <h2>Guarde o lugar da sua família na turma de fevereiro</h2>
-    <p>Entre na lista e receba o aviso no dia em que a venda abrir.</p>
-    <button type="button" class="btn claro" data-lista>Quero entrar na lista de espera</button>
+    <h2>Comecem esta semana, na Criação</h2>
+    <p>Uma história por semana para viver junto com o seu filho.</p>
+    <button type="button" class="btn claro" data-comprar>Quero o Passinhos</button>
   </div>
 </section>
 </main>
@@ -605,44 +610,13 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
   </div>
 </footer>
 
-<dialog id="aviso" class="lista-dlg">
-  <div class="aviso" id="listaFechada">
-    <h3>Quase lá!</h3>
-    <p>As inscrições da lista de espera abrem em poucos dias. Volte logo: a venda abre em 25 de janeiro, às 20h.</p>
+<dialog id="aviso">
+  <div class="aviso">
+    <h3>Quase lá</h3>
+    <p>A compra abre em poucos dias. Volte logo: a primeira história continua de graça no tablet desta página.</p>
     <form method="dialog"><button class="btn">Entendi</button></form>
   </div>
-  <form class="aviso lista-form" id="listaForm" hidden novalidate>
-    <h3>Guarde o lugar da sua família</h3>
-    <p class="lf-sub">Avisamos você no dia em que a venda abrir.</p>
-    <label class="lf-rot" for="lfNome">Seu nome</label>
-    <input id="lfNome" name="nome" autocomplete="given-name" maxlength="80" required>
-    <div class="lf-tipo" role="radiogroup" aria-label="Como prefere receber o aviso">
-      <label><input type="radio" name="tipo" value="whatsapp" checked> WhatsApp</label>
-      <label><input type="radio" name="tipo" value="email"> E-mail</label>
-    </div>
-    <label class="lf-rot" for="lfContato" id="lfContatoRot">Seu WhatsApp com DDD</label>
-    <input id="lfContato" name="contato" inputmode="tel" autocomplete="tel" maxlength="120" required placeholder="(14) 99999-9999">
-    <label class="lf-ok"><input type="checkbox" id="lfOk"> <span>Aceito receber o aviso da abertura da venda e conteúdos do Passinhos. Posso sair quando quiser. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
-    <p class="lf-erro" id="lfErro" role="alert"></p>
-    <button class="btn" type="submit" id="lfEnviar">Quero entrar na lista</button>
-    <button class="lf-fechar" type="button" id="lfFechar">Agora não</button>
-  </form>
-  <div class="aviso" id="listaOk" hidden>
-    <h3>Seu lugar está guardado! 💛</h3>
-    <p>Que alegria ter a sua família com a gente. No dia 25 de janeiro, às 20h, você recebe o aviso. Até lá, aproveite as histórias e os joguinhos aqui da página com o seu pequeno.</p>
-    <form method="dialog"><button class="btn">Que bom!</button></form>
-  </div>
 </dialog>
-<style>
-.lista-form{text-align:left}.lista-form h3{text-align:center}.lf-sub{text-align:center;margin:6px 0 14px}
-.lf-rot{display:block;font-weight:800;font-size:15px;margin:10px 0 4px}
-.lista-form input[type=text],.lista-form input:not([type]),.lista-form input[inputmode]{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid #d9cdb6;border-radius:12px}
-.lf-tipo{display:flex;gap:14px;margin:12px 0 2px;font-weight:700}.lf-tipo label{display:flex;gap:6px;align-items:center}
-.lf-ok{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;font-size:14.5px;line-height:1.4}.lf-ok input{width:20px;height:20px;margin-top:2px;flex:none}
-.lf-erro{color:#B3261E;font-weight:700;font-size:14.5px;min-height:1.2em;margin:4px 0 8px}
-.lista-form .btn{width:100%}.lf-fechar{display:block;margin:10px auto 0;background:none;border:0;font:inherit;color:#6b655c;text-decoration:underline;cursor:pointer}
-</style>
-
 
 <script>
 (function(){
@@ -656,8 +630,8 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
       if (r.top < h + 8) window.scrollBy({ top: r.top - h - 12, behavior: 'instant' });
     });
   });
-  document.querySelectorAll('[data-lista]').forEach(function(b){
-    b.addEventListener('click', function(){ if (window.ListaEspera) ListaEspera.abre(); else if (dlg && dlg.showModal) dlg.showModal(); });
+  document.querySelectorAll('[data-comprar]').forEach(function(b){
+    b.addEventListener('click', function(){ if (dlg.showModal) dlg.showModal(); });
   });
   var BASE = 'app/licao.html';
   var ROTA = { historia: '?dia=criacao&abertura=0', bolhas: '?game=bolhas&cena=criacao', 'onde-noe': '?game=onde&cena=noe', 'onde-criacao': '?game=onde&cena=criacao' };
@@ -686,6 +660,6 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
 })();
 </script>
 <script src="config.js"></script>
-<script src="lista.js"></script>
+<script src="comprar.js"></script>
 </body>
 </html>
