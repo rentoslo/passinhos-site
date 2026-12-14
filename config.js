@@ -2,6 +2,6 @@
 // RESPONSAVEL e EMAIL aparecem na política de privacidade. Nunca ponha chave secreta aqui.
 window.PASSINHOS_CONFIG = {
   RESPONSAVEL: 'Renato Slobodticov',
-  EMAIL: '',
+  EMAIL: 'passinhospelabiblia@gmail.com',
   COMPRAR_URL: ''
 };
