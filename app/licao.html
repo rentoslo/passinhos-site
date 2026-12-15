@@ -758,6 +758,16 @@ body.v2 .caixaV{width:clamp(104px,30vh,200px);height:clamp(104px,30vh,200px)}
 .lnRecorte{display:block;width:86px;height:86px;border-radius:12px;background-repeat:no-repeat;background-color:#fff;box-shadow:inset 0 0 0 3px #FFFDF7}
 .placarG.cont.baixoE{right:auto;top:auto;left:12px;bottom:12px}
 
+/* desistir da compra (área dos adultos) */
+body.v2 .desisteV{margin-top:14px;border-top:2px dashed #E6D9BF;padding-top:10px}
+body.v2 .desisteV summary{cursor:pointer;font-weight:800;color:#8A7F70}
+body.v2 .desisteV .desConf{background:#FFF3DF;border-radius:12px;padding:8px 12px;margin-top:8px}
+body.v2 .desisteV .desVai{background:#B2361A}
+body.v2 .desisteV .desMsg{font-weight:800}
+
+/* data em que a história embrulhada abre (calendário do dia 25) */
+body.v2 .paradaV .abreV{position:absolute;left:50%;top:calc(100% + 30px);transform:translateX(-50%);white-space:nowrap;background:#EDB13B;color:#2B2A33;font:800 13px Nunito,system-ui,sans-serif;border-radius:999px;padding:3px 10px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+
 </style>
 </head>
 <body>
@@ -1951,7 +1961,16 @@ ini.insertAdjacentHTML('afterbegin', '<div class="mundo" id="mundo"><div class="
   '<button type="button" class="vaiV" id="vaiV" aria-label="Ir para a história de hoje">' + PLAY + '</button>');
 var velhaTrilha = desenhaTrilha;
 function atualN(){ if (window.__passinhos && Q.get('hoje')) return +Q.get('hoje'); for (var n = 1; n <= 4; n++) if (!feitas[n]) return n; return 4; }
-function prontaN(n){ return n <= 4 && (!SO || (DIAS[SO] && DIAS[SO].n === n)); }
+// Calendário único (decisão do Renato, 15/12/2026): o conteúdo de cada mês abre no dia 25 do mês anterior, para todos.
+// Mês 1 (histórias 1 a 4) já aberto; mês 2 (5 a 9) em 25/01/2027; mês 3 (10 a 13) em 25/02; ... mês 12 (49 a 52) em 25/11/2027.
+// Uma história só abre se a data chegou E se ela já existe no app (PRONTAS). Teste: ?data=AAAA-MM-DD.
+var PRONTAS = 4;
+var MESES = [[1, 4], [5, 9], [10, 13], [14, 18], [19, 22], [23, 26], [27, 31], [32, 35], [36, 39], [40, 44], [45, 48], [49, 52]];
+function abreEm(n){ for (var m = 0; m < MESES.length; m++) if (n >= MESES[m][0] && n <= MESES[m][1]) { if (m === 0) return '2026-12-01'; var d = new Date(Date.UTC(2027, m - 1, 25)); return d.toISOString().slice(0, 10); } return '2099-01-01'; }
+function hojeISO(){ var q = Q.get('data'); if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q; var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function abreTxt(n){ var a = abreEm(n); return a > hojeISO() ? a.slice(8, 10) + '/' + a.slice(5, 7) : ''; }
+if (typeof PARADAS !== 'undefined' && PARADAS.length < 9) PARADAS.push(['', 'Moisés: o cesto e a sarça']);
+function prontaN(n){ return n <= PRONTAS && abreEm(n) <= hojeISO() && (!SO || (DIAS[SO] && DIAS[SO].n === n)); }
 var AJ = { esc: 1, sobe: 0, dentro: false };
 desenhaTrilha = function(novo){ if (!AJ.dentro) { AJ.esc = 1; AJ.sobe = 0; } velhaTrilha(novo); var chao = document.getElementById('chao'), H = innerHeight, med = Math.round(Math.max(80, Math.min(H * .3, 170)) * AJ.esc), passo = Math.round(med * 2.05), N = PARADAS.length, W = Math.max(innerWidth, 260 + N * passo + 220), agora = atualN();
   var alto = Math.round(Math.min(H * .4, med * 1.55)), x0 = Math.max(220, alto * 1.8 + med * .56 + Math.min(150, innerWidth * .16)); W = Math.max(W, x0 + N * passo + 220);
@@ -1968,7 +1987,7 @@ desenhaTrilha = function(novo){ if (!AJ.dentro) { AJ.esc = 1; AJ.sobe = 0; } vel
   h += '<svg class="caminho" width="' + W + '" height="' + H + '">' + pe + '</svg>';
   PARADAS.forEach(function(p, i){ var n = i + 1, pronta = prontaN(n), cls = feitas[n] ? 'feita' : !pronta ? 'fechada' : n === agora ? 'agora' : 'pronta';
     h += '<button type="button" class="paradaV ' + cls + '" data-n="' + n + '" style="left:' + pts[i][0] + 'px;top:' + pts[i][1] + 'px" aria-label="' + p[1] + '"><span class="disco"' + (p[0] && cls !== 'fechada' ? ' style="background-image:url(' + IMG + p[0] + '.webp)"' : '') + '>' + (cls === 'fechada' ? LACO : '') + '<span class="num">' + (feitas[n] ? '✓' : n) + '</span>' + (cls === 'agora' ? '<span class="bandeira">hoje</span>' : '') +
-      '</span><span class="nome">' + p[1] + '</span>' + (pronta ? '<span class="duas"><span class="ativ h' + (feitas[n] ? ' ok' : '') + '" data-h="' + n + '" role="button" aria-label="A história">' + LIVRO + '<b>História</b>' + (feitas[n] ? '<i>✓</i>' : '') + '</span><span class="ativ e2v' + (feitas2[n] ? ' ok' : '') + '" data-e2="' + n + '" role="button" aria-label="Brincar e lembrar">' + PEZ2 + '<b>Brincar</b>' + (feitas2[n] ? '<i>✓</i>' : '') + '</span></span>' : '') + '</button>'; });
+      '</span><span class="nome">' + p[1] + '</span>' + (cls === 'fechada' && abreTxt(n) ? '<span class="abreV">abre ' + abreTxt(n) + '</span>' : '') + (pronta ? '<span class="duas"><span class="ativ h' + (feitas[n] ? ' ok' : '') + '" data-h="' + n + '" role="button" aria-label="A história">' + LIVRO + '<b>História</b>' + (feitas[n] ? '<i>✓</i>' : '') + '</span><span class="ativ e2v' + (feitas2[n] ? ' ok' : '') + '" data-e2="' + n + '" role="button" aria-label="Brincar e lembrar">' + PEZ2 + '<b>Brincar</b>' + (feitas2[n] ? '<i>✓</i>' : '') + '</span></span>' : '') + '</button>'; });
   // a família de pé ao lado da parada de hoje (régua fixa: papai 100, mamãe 90, Alice 82, Bem 57, Gold sentado 30)
   var fx = pts[agora - 1][0] - med * .56, fy = pts[agora - 1][1] + med * .98;
   h += '<div class="familiaV" style="left:' + fx + 'px;top:' + (fy - alto) + 'px;height:' + alto + 'px">' + [['papai', 1], ['mamae', .9], ['alice', .82], ['bem', .6], ['gold', .34]].map(function(q, i){ return '<img class="mexe" style="height:' + Math.round(alto * q[1]) + 'px;animation-delay:' + (i * .5) + 's" src="' + FAM + 'fam-' + q[0] + '-acena.webp" alt="" onerror="this.remove()">'; }).join('') + '</div>';
@@ -2036,8 +2055,40 @@ function areaPais(){ voz.pause();
   folha.innerHTML = '<h2>Área dos adultos</h2><div class="uso"><div><b>' + uso(1) + ' min</b>hoje</div><div><b>' + uso(7) + ' min</b>nos últimos 7 dias</div></div><p>O tempo fica só neste aparelho. O Passinhos não coleta nenhum dado da criança, não tem propaganda e não vende nada dentro do app.</p>' +
     '<div class="linha">' + (EM_APP ? '' : '<button type="button" class="bt" data-inst="1">Instalar o app</button>') + '<button type="button" class="bt cl" data-ab="1">Ver a abertura de novo</button><button type="button" class="bt cl" data-sai="1">Fechar</button></div>' +
     '<details class="creditosV"><summary>Créditos das músicas</summary><p>"Fluffing a Duck" e "Teddy Bear Waltz", de Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/</p><p>"Children&#39;s March Theme", de Cleyton Kauffman, e "Children&#39;s Game Music 4 - Activity", de heartade (opengameart.org), em domínio público (CC0).</p></details>';
+  desistenciaV(folha);
   folha.onclick = function(ev){ if (ev.target.closest('[data-sai]')) pais.classList.remove('on'); if (ev.target.closest('[data-inst]')) { pais.classList.remove('on'); instV.onclick(); } if (ev.target.closest('[data-ab]')) { pais.classList.remove('on'); abertura(true); } }; }
 document.getElementById('adultoV').onclick = function(){ abrePais(); };
+
+/* ---------- 7b. desistir da compra (só no app de quem comprou, só nos 7 primeiros dias; decisão de 15/12/2026) ---------- */
+function desistenciaV(f){
+  if (!window.fetch) return;
+  fetch('/api/desistir', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (!j || !j.pode || !f.isConnected) return;
+    var ate = new Date(j.ate), quando = ate.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + ate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    var como = j.forma === 'pix' ? 'no Pix, para a conta que pagou' : 'no cartão, como estorno na fatura';
+    var d = document.createElement('details'); d.className = 'desisteV';
+    d.innerHTML = '<summary>Desistir da compra</summary><p>Você pode desistir até ' + quando + ' e receber ' + j.valor + ' de volta, ' + como + '. O acesso termina na hora.</p>' +
+      '<button type="button" class="bt cl" data-des1="1">Quero desistir</button>' +
+      '<div class="desConf" hidden><p><b>Tem certeza?</b> Isso não tem volta: as histórias e os jogos deixam de abrir neste aparelho agora e nos outros em poucos dias.</p><button type="button" class="bt desVai" data-des2="1">Sim, desistir e receber de volta</button></div>' +
+      '<p class="desMsg" role="status"></p>';
+    f.appendChild(d);
+    d.addEventListener('click', function(ev){
+      if (ev.target.closest('[data-des1]')) { d.querySelector('.desConf').hidden = false; ev.target.closest('[data-des1]').hidden = true; }
+      var vai = ev.target.closest('[data-des2]'); if (!vai) return;
+      vai.disabled = true; var msg = d.querySelector('.desMsg'); msg.textContent = 'Pedindo a devolução...';
+      fetch('/api/desistir', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirmo: 'DESISTIR' }) })
+        .then(function(r){ return r.json(); }).then(function(r){
+          if (!r.ok) { msg.textContent = r.erro || 'Não deu agora. Tente de novo.'; vai.disabled = false; return; }
+          msg.textContent = r.mensagem; d.querySelector('.desConf').hidden = true;
+          // tira o app guardado deste aparelho, para não abrir mais sem internet
+          try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(x){ x.unregister(); }); }); } catch(e){}
+          try { if (window.caches) caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }); } catch(e){}
+          var sair = document.createElement('button'); sair.type = 'button'; sair.className = 'bt'; sair.textContent = 'Fechar';
+          sair.onclick = function(){ location.href = 'https://passinhospelabiblia.com.br'; }; d.appendChild(sair);
+        }).catch(function(){ msg.textContent = 'Sem internet agora. Tente de novo quando a conexão voltar.'; vai.disabled = false; });
+    });
+  }).catch(function(){});
+}
 
 /* ---------- 8. a abertura: os morros sobem, a família chega andando, as pegadas viram a logo ---------- */
 document.body.insertAdjacentHTML('beforeend', '<div class="abertura" id="abertura"></div>');
