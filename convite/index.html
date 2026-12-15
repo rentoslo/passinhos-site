@@ -108,9 +108,17 @@ input[type=range]{width:100%;accent-color:var(--terra);height:34px}
 .chips span{background:#fff;border:2px solid var(--turq2);border-radius:99px;padding:9px 15px;font-weight:800}
 
 /* família */
-.nos{display:grid;gap:24px;align-items:center}
-@media(min-width:760px){.nos{grid-template-columns:260px 1fr}}
-.nos img{border-radius:22px;box-shadow:var(--sombra);max-width:260px;transform:rotate(-2deg)}
+.nos{display:grid;gap:34px;align-items:center}
+@media(min-width:760px){.nos{grid-template-columns:360px 1fr}}
+.fotos{position:relative;max-width:360px;margin:0 auto 18px;width:100%}
+.fotos figure{margin:0;background:#fff;padding:8px 8px 10px;border-radius:14px;box-shadow:var(--sombra)}
+.fotos figure img{border-radius:8px;width:100%}
+.fotos figcaption{font:800 14px/1.2 Nunito,sans-serif;color:var(--suave);text-align:center;margin-top:7px}
+.fotos .real{width:80%;transform:rotate(-2.5deg)}
+.fotos .real figcaption{text-align:left;padding-left:4px}
+.fotos .papel{position:absolute;right:0;bottom:-40px;width:39%;transform:rotate(4deg)}
+.fotos .papel figcaption{font-size:12.5px}
+.fotos{margin-bottom:44px}
 .nos blockquote{margin:0;font-size:19px}
 .nos cite{display:block;font-style:normal;font-weight:900;margin-top:10px}
 
@@ -256,10 +264,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
 
 <section id="nos">
   <div class="wrap nos">
-    <img src="img/familia.webp" alt="Renato, Camila e os filhos, desenhados em papel recortado" width="480" height="600" loading="lazy">
+    <div class="fotos">
+      <figure class="real"><img src="img/familia-real.webp" alt="Renato, Camila e os dois filhos, na festa de 12 anos da filha" width="560" height="700" loading="lazy"><figcaption>A nossa família, de verdade</figcaption></figure>
+      <figure class="papel"><img src="img/familia.webp" alt="A mesma cena desenhada em papel recortado, como as histórias do app" width="480" height="600" loading="lazy"><figcaption>e em papel, como no app</figcaption></figure>
+    </div>
     <div>
       <span class="olho">Quem está por trás</span>
-      <blockquote>"Somos uma família cristã. Fizemos o Passinhos pensando nos nossos filhos e no momento de ouvir a Bíblia juntos. Agora queremos que esse momento chegue a muitas outras casas, e a sua voz é o melhor caminho até elas."</blockquote>
+      <blockquote>"Somos o Renato e a Camila, pais de duas crianças, numa casa cristã como a de quem te segue. Fizemos o Passinhos pensando nos nossos filhos e no momento de ouvir a Bíblia juntos. Agora queremos que esse momento chegue a muitas outras casas, e a sua voz é o melhor caminho até elas."</blockquote>
       <cite>Renato e Camila, criadores do Passinhos pela Bíblia</cite>
     </div>
   </div>
