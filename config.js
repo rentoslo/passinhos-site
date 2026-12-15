@@ -6,7 +6,7 @@ window.PASSINHOS_CONFIG = {
   RESPONSAVEL: 'Renato Slobodticov',
   EMAIL: 'passinhospelabiblia@gmail.com',
   PRECO: 127,
-  COMPRAR_URL: 'https://passinhos-app.vercel.app/api/comprar',
-  CUPOM_URL: 'https://passinhos-app.vercel.app/api/cupom',
+  COMPRAR_URL: 'https://app.passinhospelabiblia.com.br/api/comprar',
+  CUPOM_URL: 'https://app.passinhospelabiblia.com.br/api/cupom',
   RASTRO_URL: 'https://passinhos-admin-tau.vercel.app/api/evento'
 };
