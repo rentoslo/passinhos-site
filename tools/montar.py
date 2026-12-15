@@ -42,7 +42,7 @@ troca = [('/pages/passinhos-venda-v3/img/', 'img/'), ('/pages/passinhos-venda-v2
 for a, b in troca: pag = pag.replace(a, b)
 # ---- o que só existe no site público ----
 pag = pag.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
-pag = pag.replace('<nav><a href="#em-breve">Privacidade</a><a href="#em-breve">Termos de uso</a></nav>', '<nav><a href="mailto:passinhospelabiblia@gmail.com">Contato</a><a href="privacidade.html">Privacidade</a></nav>')
+pag = pag.replace('<nav><a href="#em-breve">Privacidade</a><a href="#em-breve">Termos de uso</a></nav>', '<nav><a href="mailto:passinhospelabiblia@gmail.com">Contato</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></nav>')
 # compra direta (14/12/2026): sem lista de espera; o link de pagamento vem de config.js (COMPRAR_URL)
 pag = pag.replace('A compra abre em poucos dias. Por enquanto, nenhum dado é coletado aqui.', 'A compra abre em poucos dias. Volte logo: a primeira história continua de graça no tablet desta página.')
 pag = pag.replace('</body>', '<script src="config.js"></script>' + chr(10) + '<script src="rastro.js"></script>' + chr(10) + '<script src="comprar.js"></script>' + chr(10) + '</body>', 1)
