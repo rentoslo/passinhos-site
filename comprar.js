@@ -16,7 +16,10 @@
 
   function destino(){
     if (!url) return '';
-    return cupom ? url + (url.indexOf('?') < 0 ? '?' : '&') + 'cupom=' + encodeURIComponent(cupom.codigo) : url;
+    var q = [];
+    if (cupom) q.push('cupom=' + encodeURIComponent(cupom.codigo));
+    if (window.PASSINHOS_VISITANTE) q.push('v=' + window.PASSINHOS_VISITANTE);
+    return q.length ? url + (url.indexOf('?') < 0 ? '?' : '&') + q.join('&') : url;
   }
   document.querySelectorAll('[data-comprar]').forEach(function(b){
     if (!url) { b.textContent = b.classList.contains('peq') ? 'Em breve' : 'A compra abre em poucos dias'; }
