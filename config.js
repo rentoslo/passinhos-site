@@ -6,5 +6,5 @@ window.PASSINHOS_CONFIG = {
   EMAIL: 'passinhospelabiblia@gmail.com',
   PRECO: 127,
   COMPRAR_URL: '',
-  CUPOM_URL: ''
+  CUPOM_URL: 'https://passinhos-app.vercel.app/api/cupom'
 };
