@@ -177,6 +177,7 @@ p{margin:0}
 .arraste{font-weight:800;font-size:15px;margin-top:6px;color:#fff}
 @media (min-width:1080px){.arraste{display:none}.mapa-rolagem{overflow:visible}}
 .turma{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font-weight:800;font-size:19px}
+.especiais-nota{margin-top:16px;font-weight:700;font-size:16px;line-height:1.45;color:#fff;max-width:62ch}
 .turma span{background:var(--sol);color:var(--tinta);border-radius:99px;padding:8px 16px}
 
 .lista54{color:var(--tinta);margin-top:20px;background:var(--branco);border-radius:14px;padding:0 20px;max-width:900px;box-shadow:0 10px 18px -16px rgba(0,0,0,.6)}
@@ -349,7 +350,7 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
       <ul class="selos" aria-label="Um app seguro para a criança"><li>Sem anúncio</li><li>Sem chat com estranhos</li><li>Sem link para fora</li><li>Nenhum vídeo começa sozinho</li></ul>
       <div class="acoes">
         <button type="button" class="btn" data-comprar>Quero o Passinhos</button>
-        <small data-preco="topo"><b>12x de R$ 10,58</b> sem juros, ou R$ 127 à vista, por 1 ano. A criança começa no dia da compra.</small>
+        <small data-preco="topo"><b>12x de R$ 10,58</b> sem juros, ou R$ 127 à vista, por 1 ano. A criança começa no dia em que a família entra no app.</small>
         <a class="teste" href="#palco">Experimente de graça no tablet: a primeira história e dois joguinhos</a>
       </div>
     </div>
@@ -515,23 +516,24 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
   </div>
 </section>
 
-<section class="sec b8" data-bloco="B8" data-nome="A trilha do ano" data-dica="O mapa e os meses: cada mês em cima das suas histórias, contando do dia em que a família começa.">
+<section class="sec b8" data-bloco="B8" data-nome="A trilha do ano" data-dica="O mapa e as etapas: cada etapa são quatro histórias, contando do dia em que a família começa.">
   <svg class="rasgo" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><use href="#borda" fill="#1FA2A6"/></svg>
   <div class="wrap">
     <h2>Um ano inteiro, do jardim à Nova Jerusalém</h2>
-    <p class="intro">54 histórias em ordem, uma por semana, divididas em 12 meses. O 1º mês abre no dia da compra; depois, todo dia 25 abre o mês seguinte inteiro, sem pagar nada a mais.</p>
+    <p class="intro">52 histórias em ordem, em 13 etapas de quatro. A 1ª etapa abre no dia em que a sua família entra no app e, a cada quatro semanas, abrem mais quatro, sem pagar nada a mais. O ano é seu: dá para começar em qualquer mês.</p>
   </div>
   <div class="wrap">
     <img class="mapa-banner" src="img/lp-trilha.webp" alt="Mapa de papel com um caminho de pezinhos passando por lugares da Bíblia" width="1376" height="768" loading="lazy">
-    <div class="meses-rolagem" tabindex="0" aria-label="As histórias mês a mês, role para o lado">
-      <div class="meses"><div class="mes"><h3>1º mês</h3><ol><li class=""><b>1</b>Deus cria tudo</li><li class=""><b>2</b>A primeira promessa</li><li class=""><b>3</b>Noé e a arca</li><li class=""><b>4</b>A torre de Babel</li></ol></div><div class="mes"><h3>2º mês</h3><ol><li class=""><b>5</b>Jó</li><li class=""><b>6</b>Abraão e as estrelas</li><li class=""><b>7</b>Deus vai prover</li><li class=""><b>8</b>José</li><li class=""><b>9</b>O cesto e a sarça</li><li class="esp"><b>★</b>Páscoa: Emaús</li></ol></div><div class="mes"><h3>3º mês</h3><ol><li class=""><b>10</b>As pragas</li><li class=""><b>11</b>O mar se abre</li><li class=""><b>12</b>Maná e água</li><li class=""><b>13</b>Dez Mandamentos</li></ol></div><div class="mes"><h3>4º mês</h3><ol><li class=""><b>14</b>A tenda de Deus</li><li class=""><b>15</b>A serpente de bronze</li><li class=""><b>16</b>Jericó</li><li class=""><b>17</b>Rute e Boaz</li><li class=""><b>18</b>Ana e Samuel</li></ol></div><div class="mes"><h3>5º mês</h3><ol><li class=""><b>19</b>Davi é escolhido</li><li class=""><b>20</b>Davi e Golias</li><li class=""><b>21</b>Um lugar à mesa</li><li class=""><b>22</b>O Senhor é meu pastor</li></ol></div><div class="mes"><h3>6º mês</h3><ol><li class=""><b>23</b>Salomão</li><li class=""><b>24</b>Elias no Carmelo</li><li class=""><b>25</b>Naamã</li><li class=""><b>26</b>Jonas</li></ol></div><div class="mes"><h3>7º mês</h3><ol><li class=""><b>27</b>Um menino nos nasceu</li><li class=""><b>28</b>Josias acha o livro</li><li class=""><b>29</b>O oleiro</li><li class=""><b>30</b>A fornalha</li><li class=""><b>31</b>Daniel e os leões</li></ol></div><div class="mes"><h3>8º mês</h3><ol><li class=""><b>32</b>Ester</li><li class=""><b>33</b>Neemias e o muro</li><li class=""><b>34</b>Zacarias e Maria</li><li class=""><b>35</b>Jesus nasce</li></ol></div><div class="mes"><h3>9º mês</h3><ol><li class=""><b>36</b>Os magos</li><li class=""><b>37</b>Jesus no templo</li><li class=""><b>38</b>Batismo</li><li class=""><b>39</b>Siga-me</li></ol></div><div class="mes"><h3>10º mês</h3><ol><li class=""><b>40</b>A tempestade acalma</li><li class=""><b>41</b>Pães e peixes</li><li class=""><b>42</b>O bom samaritano</li><li class=""><b>43</b>Perdidos e achados</li><li class=""><b>44</b>Lázaro</li></ol></div><div class="mes"><h3>11º mês</h3><ol><li class=""><b>45</b>Deixem vir as crianças</li><li class=""><b>46</b>Zaqueu</li><li class=""><b>47</b>Hosana e a ceia</li><li class="esp"><b>★</b>Natal: o nome dele é Jesus</li><li class=""><b>48</b>A cruz</li></ol></div><div class="mes"><h3>12º mês</h3><ol><li class=""><b>49</b>Ele ressuscitou!</li><li class=""><b>50</b>O Espírito vem</li><li class=""><b>51</b>Paulo e Silas</li><li class=""><b>52</b>Tudo novo</li></ol></div></div>
+    <div class="meses-rolagem" tabindex="0" aria-label="As histórias etapa por etapa, role para o lado">
+      <div class="meses"><div class="mes"><h3>Etapa 1</h3><ol><li class=""><b>1</b>Deus cria tudo</li><li class=""><b>2</b>A primeira promessa</li><li class=""><b>3</b>Noé e a arca</li><li class=""><b>4</b>A torre de Babel</li></ol></div><div class="mes"><h3>Etapa 2</h3><ol><li class=""><b>5</b>Jó</li><li class=""><b>6</b>Abraão e as estrelas</li><li class=""><b>7</b>Deus vai prover</li><li class=""><b>8</b>José</li></ol></div><div class="mes"><h3>Etapa 3</h3><ol><li class=""><b>9</b>O cesto e a sarça</li><li class=""><b>10</b>As pragas</li><li class=""><b>11</b>O mar se abre</li><li class=""><b>12</b>Maná e água</li></ol></div><div class="mes"><h3>Etapa 4</h3><ol><li class=""><b>13</b>Dez Mandamentos</li><li class=""><b>14</b>A tenda de Deus</li><li class=""><b>15</b>A serpente de bronze</li><li class=""><b>16</b>Jericó</li></ol></div><div class="mes"><h3>Etapa 5</h3><ol><li class=""><b>17</b>Rute e Boaz</li><li class=""><b>18</b>Ana e Samuel</li><li class=""><b>19</b>Davi é escolhido</li><li class=""><b>20</b>Davi e Golias</li></ol></div><div class="mes"><h3>Etapa 6</h3><ol><li class=""><b>21</b>Um lugar à mesa</li><li class=""><b>22</b>O Senhor é meu pastor</li><li class=""><b>23</b>Salomão</li><li class=""><b>24</b>Elias no Carmelo</li></ol></div><div class="mes"><h3>Etapa 7</h3><ol><li class=""><b>25</b>Naamã</li><li class=""><b>26</b>Jonas</li><li class=""><b>27</b>Um menino nos nasceu</li><li class=""><b>28</b>Josias acha o livro</li></ol></div><div class="mes"><h3>Etapa 8</h3><ol><li class=""><b>29</b>O oleiro</li><li class=""><b>30</b>A fornalha</li><li class=""><b>31</b>Daniel e os leões</li><li class=""><b>32</b>Ester</li></ol></div><div class="mes"><h3>Etapa 9</h3><ol><li class=""><b>33</b>Neemias e o muro</li><li class=""><b>34</b>Zacarias e Maria</li><li class=""><b>35</b>Jesus nasce</li><li class=""><b>36</b>Os magos</li></ol></div><div class="mes"><h3>Etapa 10</h3><ol><li class=""><b>37</b>Jesus no templo</li><li class=""><b>38</b>Batismo</li><li class=""><b>39</b>Siga-me</li><li class=""><b>40</b>A tempestade acalma</li></ol></div><div class="mes"><h3>Etapa 11</h3><ol><li class=""><b>41</b>Pães e peixes</li><li class=""><b>42</b>O bom samaritano</li><li class=""><b>43</b>Perdidos e achados</li><li class=""><b>44</b>Lázaro</li></ol></div><div class="mes"><h3>Etapa 12</h3><ol><li class=""><b>45</b>Deixem vir as crianças</li><li class=""><b>46</b>Zaqueu</li><li class=""><b>47</b>Hosana e a ceia</li><li class=""><b>48</b>A cruz</li></ol></div><div class="mes"><h3>Etapa 13</h3><ol><li class=""><b>49</b>Ele ressuscitou!</li><li class=""><b>50</b>O Espírito vem</li><li class=""><b>51</b>Paulo e Silas</li><li class=""><b>52</b>Tudo novo</li></ol></div></div>
     </div>
-    <p class="arraste">Arraste para o lado para ver o ano inteiro. ★ = especiais de Páscoa e Natal.</p>
-    <div class="turma"><span>No dia da compra</span>A sua família começa na Criação.</div>
+    <p class="arraste">Arraste para o lado para ver o ano inteiro.</p>
+    <div class="turma"><span>No dia em que vocês entram</span>A sua família começa na Criação.</div>
+    <p class="especiais-nota">E nas datas especiais (Volta às aulas, Páscoa, Dia das Mães, Dia dos Pais, Dia das Crianças e Natal) chega um pacote especial para todas as famílias, no mesmo dia, sem custo a mais: uma história curta, joguinhos, um desenho para colorir e um cartão para a criança enfeitar. Ele fica guardado no app, inclusive para quem chegar depois.</p>
     <details class="lista54">
-      <summary>Ver as 54 histórias</summary>
+      <summary>Ver as 52 histórias</summary>
       <ol>
-        <li>Deus cria tudo</li><li>A primeira promessa</li><li>Noé e a arca</li><li>A torre de Babel</li><li>Jó: Deus cuida quando dói</li><li>Abraão e as estrelas</li><li>Deus vai prover</li><li>José: do poço ao palácio</li><li>O cesto e a sarça</li><li>As pragas e a Páscoa</li><li>O mar se abre</li><li>Maná e água da rocha</li><li>Os Dez Mandamentos</li><li>A tenda de Deus</li><li>A serpente de bronze</li><li>Raabe e Jericó</li><li>Rute e Boaz</li><li>Ana e Samuel</li><li>Davi é escolhido</li><li>Davi e Golias</li><li>Um lugar à mesa</li><li>O Senhor é o meu pastor</li><li>Salomão e o templo</li><li>Elias no Carmelo</li><li>Naamã é curado</li><li>Jonas</li><li>Um menino nos nasceu</li><li>Josias acha o livro</li><li>O oleiro</li><li>A fornalha ardente</li><li>Daniel e os leões</li><li>Ester, a rainha corajosa</li><li>Neemias e o muro</li><li>Zacarias e Maria</li><li>Jesus nasce em Belém</li><li>Os magos e a estrela</li><li>Jesus no templo</li><li>Batismo e tentação</li><li>Siga-me</li><li>A tempestade acalma</li><li>Pães e peixes</li><li>O bom samaritano</li><li>Perdidos e achados</li><li>Lázaro</li><li>Deixem vir as crianças</li><li>Zaqueu</li><li>Hosana e a ceia</li><li>A cruz</li><li>Ele ressuscitou!</li><li>O Espírito vem</li><li>Paulo encontra Jesus</li><li>A Nova Jerusalém</li><li>Especial de Natal: o nascimento de Jesus</li><li>Especial de Páscoa: o caminho de Emaús</li>
+        <li>Deus cria tudo</li><li>A primeira promessa</li><li>Noé e a arca</li><li>A torre de Babel</li><li>Jó: Deus cuida quando dói</li><li>Abraão e as estrelas</li><li>Deus vai prover</li><li>José: do poço ao palácio</li><li>O cesto e a sarça</li><li>As pragas e a Páscoa</li><li>O mar se abre</li><li>Maná e água da rocha</li><li>Os Dez Mandamentos</li><li>A tenda de Deus</li><li>A serpente de bronze</li><li>Raabe e Jericó</li><li>Rute e Boaz</li><li>Ana e Samuel</li><li>Davi é escolhido</li><li>Davi e Golias</li><li>Um lugar à mesa</li><li>O Senhor é o meu pastor</li><li>Salomão e o templo</li><li>Elias no Carmelo</li><li>Naamã é curado</li><li>Jonas</li><li>Um menino nos nasceu</li><li>Josias acha o livro</li><li>O oleiro</li><li>A fornalha ardente</li><li>Daniel e os leões</li><li>Ester, a rainha corajosa</li><li>Neemias e o muro</li><li>Zacarias e Maria</li><li>Jesus nasce em Belém</li><li>Os magos e a estrela</li><li>Jesus no templo</li><li>Batismo e tentação</li><li>Siga-me</li><li>A tempestade acalma</li><li>Pães e peixes</li><li>O bom samaritano</li><li>Perdidos e achados</li><li>Lázaro</li><li>Deixem vir as crianças</li><li>Zaqueu</li><li>Hosana e a ceia</li><li>A cruz</li><li>Ele ressuscitou!</li><li>O Espírito vem</li><li>Paulo encontra Jesus</li><li>A Nova Jerusalém</li>
       </ol>
     </details>
   </div>
@@ -561,20 +563,20 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
         <p class="valor" data-preco="parcela">R$ 10,58</p>
         <p class="total" data-preco="total">ou R$ 127 à vista<span>1 ano de acesso, no cartão ou no Pix</span></p>
         <ul class="inclui">
-          <li>O 1º mês aberto no dia da compra e, todo dia 25, o mês seguinte inteiro, até completar as 54 histórias</li>
+          <li>As 4 primeiras histórias no dia em que vocês entram e, a cada quatro semanas, mais quatro, até as 52, mais os especiais das datas</li>
           <li>Joguinhos de cada história e a área de jogos</li>
           <li>A pergunta da família, o versículo e a oração de toda semana</li>
           <li>Todas as crianças da casa no mesmo acesso</li>
           <li>7 dias para desistir e receber tudo de volta</li>
         </ul>
         <button type="button" class="btn" data-comprar>Quero o Passinhos</button>
-        <p class="quando">A criança começa no mesmo dia da compra.</p>
+        <p class="quando">O ano da sua família começa no dia em que vocês entram no app (no máximo 30 dias depois da compra) e dura 1 ano e mais 30 dias.</p>
         <p class="quando pagto">O pagamento é no Asaas, com Pix ou cartão em até 12x sem juros. Ele pede seus dados e endereço para emitir a cobrança.</p>
       </div>
       <div>
         <div class="porque">
           <h3>Por que começar agora</h3>
-          <p>Comprando agora, o 1º mês (a Criação, a primeira promessa, Noé e Babel) abre no dia da compra. Em 25/01 abre o 2º mês inteiro, e assim todo dia 25, até a Nova Jerusalém, sem pagar nada a mais.</p>
+          <p>Em qualquer mês que vocês comprarem, a 1ª etapa (a Criação, a primeira promessa, Noé e Babel) abre no dia em que a família entrar. A cada quatro semanas abrem mais quatro histórias, até a Nova Jerusalém, sem pagar nada a mais. O ano é de vocês, não do calendário.</p>
         </div>
         <div class="regras">
           <dl>
@@ -597,13 +599,13 @@ dialog::backdrop{background:rgba(30,20,40,.55)}
   <div class="wrap">
     <h2>Perguntas que os pais fazem</h2>
     <div class="faq">
-      <details><summary>Já tem história da Bíblia de graça no YouTube. Por que pagar?</summary><p>É verdade, e tem coisa boa de graça. A diferença do Passinhos é o caminho: 54 histórias em ordem, cada uma terminando em Jesus, sem anúncio e sem o próximo vídeo começando sozinho. Experimente a primeira história e dois joguinhos no tablet do topo desta página e compare.</p></details>
-      <details><summary>Eu estou tentando diminuir a tela. Isso não é mais tela?</summary><p>É tela, sim. A proposta é trocar parte da tela que já existe por uma história por semana, feita para ouvir junto. Não é um app para passar horas.</p></details>
+      <details><summary>Já tem história da Bíblia de graça no YouTube. Por que pagar?</summary><p>É verdade, e tem coisa boa de graça. A diferença do Passinhos é o caminho: 52 histórias em ordem, cada uma terminando em Jesus, sem anúncio e sem o próximo vídeo começando sozinho. Experimente a primeira história e dois joguinhos no tablet do topo desta página e compare.</p></details>
+      <details><summary>Eu estou tentando diminuir a tela. Isso não é mais tela?</summary><p>É tela, sim. A proposta é trocar parte da tela que já existe por uma história por semana (o ritmo que sugerimos), feita para ouvir junto. Não é um app para passar horas.</p></details>
       <details><summary>Meu filho não para quieto. Ele vai prestar atenção?</summary><p>As histórias são curtas, com voz, imagem que muda e joguinhos no fim. Não dá para garantir a atenção de toda criança: por isso a primeira história está no tablet desta página, para vocês testarem juntos.</p></details>
-      <details><summary>Não tenho tempo.</summary><p>É uma história por semana, curtinha, que vira um momento de vocês dois: ouvir, brincar e conversar.</p></details>
-      <details><summary>É da linha da minha igreja?</summary><p>As histórias seguem o texto da Bíblia, em linguagem simples, numa linha devocional, sem entrar nos assuntos em que as igrejas discordam. Veja a lista das 54 histórias e a ponte de Noé nesta página antes de decidir.</p></details>
+      <details><summary>Não tenho tempo.</summary><p>O ritmo sugerido é uma história por semana, curtinha, que vira um momento de vocês dois: ouvir, brincar e conversar.</p></details>
+      <details><summary>É da linha da minha igreja?</summary><p>As histórias seguem o texto da Bíblia, em linguagem simples, numa linha devocional, sem entrar nos assuntos em que as igrejas discordam. Veja a lista das 52 histórias e a ponte de Noé nesta página antes de decidir.</p></details>
       <details><summary>Meu filho tem 3 anos. Não é pequeno demais?</summary><p>O Passinhos foi feito para 3 a 6 anos e funciona melhor com um adulto do lado, conversando. O que fica é semente, não lição decorada.</p></details>
-      <details><summary>Precisa de internet?</summary><p>Para abrir a primeira vez e quando chega a história nova da semana, sim. Depois disso, as histórias já abertas funcionam sem internet.</p></details>
+      <details><summary>Precisa de internet?</summary><p>Para abrir a primeira vez e quando abre uma etapa nova, sim. Depois disso, as histórias já abertas funcionam sem internet.</p></details>
       <details><summary>Tem renovação automática?</summary><p>Não. É uma compra única, de um ano. Nada é cobrado sozinho depois: quando o ano acabar, você escolhe se quer continuar.</p></details>
     </div>
   </div>
