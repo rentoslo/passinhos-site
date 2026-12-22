@@ -146,6 +146,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
 @keyframes pulso{70%{box-shadow:0 0 0 14px rgba(31,175,85,0)}100%{box-shadow:0 0 0 0 rgba(31,175,85,0)}}
 @media(prefers-reduced-motion:reduce){.flutua::after{animation:none}html{scroll-behavior:auto}}
 @media(max-width:420px){.flutua span{display:none}.flutua{padding:15px}}
+.insc{display:grid;gap:12px;max-width:440px;margin:22px auto 0;text-align:left;background:var(--branco);color:var(--tinta);border-radius:22px;padding:22px 20px}
+.insc label{display:grid;gap:5px;font-weight:800;font-size:15px}.insc small{font-weight:600;color:var(--suave)}
+.insc input:not([type=checkbox]){width:100%;box-sizing:border-box;font:600 17px Nunito,system-ui,sans-serif;padding:12px;border:2px solid var(--linha);border-radius:12px;background:#fff;color:var(--tinta)}
+.insc .mel{position:absolute;left:-9999px;width:1px;height:1px}
+.insc .aceito{display:flex;gap:10px;align-items:flex-start;font-weight:600}.insc .aceito input{width:22px;height:22px;flex:none;margin:2px 0}.insc .aceito a{color:var(--terra)}
+.insc-msg{margin:0;color:#B3261E;font-weight:800;font-size:15px}.insc-msg:empty{display:none}
+.fim .insc .btn{background:var(--terra);color:#fff;border:0;cursor:pointer;width:100%}.fim .insc .btn[disabled]{opacity:.7;cursor:progress}
+.insc-ok{max-width:440px;margin:22px auto 0;background:var(--branco);color:var(--tinta);border-radius:18px;padding:20px}
+.roda{display:inline-block;width:1.05em;height:1.05em;border:.18em solid currentColor;border-right-color:transparent;border-radius:50%;animation:roda .7s linear infinite}@keyframes roda{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -165,7 +174,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
           <li>Sem custo para você</li>
         </ul>
         <div class="acoes">
-          <a class="btn zap" data-zap href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-zap"/></svg>Quero meu cupom</a>
+          <a class="btn" href="#cadastro"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-zap"/></svg>Quero meu cupom</a>
           <a class="link" href="#conta">Ver quanto posso ganhar</a>
         </div>
       </div>
@@ -197,10 +206,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
 <section class="passos" id="como">
   <div class="wrap">
     <span class="olho">Como funciona</span>
-    <h2>Quatro passos, e o primeiro é uma mensagem.</h2>
+    <h2>Quatro passos, e o primeiro é o seu cadastro.</h2>
     <div class="linha-passos">
-      <div class="passo"><h3>Fale comigo</h3><p>Toque no botão do WhatsApp. Eu te explico tudo e tiro as suas dúvidas.</p></div>
-      <div class="passo"><h3>Receba o seu cupom</h3><p>Um cupom com o seu nome (ex.: MARIA10), o seu link, o roteiro e as artes.</p></div>
+      <div class="passo"><h3>Faça o cadastro</h3><p>Preencha o formulário aqui embaixo, leva 1 minuto. Dúvida? Me chame no WhatsApp.</p></div>
+      <div class="passo"><h3>Receba o seu cupom</h3><p>Eu analiso, libero o cupom que você escolheu (ex.: MARIA10) e te mando o link, o roteiro e as artes.</p></div>
       <div class="passo"><h3>Mostre do seu jeito</h3><p>Story, Reels, post ou o grupo do WhatsApp. Sem obrigação de frequência.</p></div>
       <div class="passo"><h3>Receba todo dia 10</h3><p>R$ 20 por família que entrou com o seu cupom, por Pix, com um resumo das suas vendas.</p></div>
     </div>
@@ -291,11 +300,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
   </div>
 </section>
 
-<section class="fim">
+<section class="fim" id="cadastro">
   <div class="wrap">
-    <h2>Vamos levar a Bíblia para mais famílias, juntos?</h2>
-    <p>Me chame no WhatsApp. Em poucos minutos você sai com o seu cupom e o seu link.</p>
-    <a class="btn" data-zap href="#"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#1FAF55"><use href="#icone-zap"/></svg>Quero meu cupom</a>
+    <h2>Quero o meu cupom</h2>
+    <p>Faça o cadastro. Eu analiso e te chamo no WhatsApp com o cupom liberado.</p>
+    <form class="insc" id="insc" novalidate>
+      <label>Nome completo<input name="nome" autocomplete="name" maxlength="80" required></label>
+      <label>WhatsApp com DDD<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <label>Instagram <small>(se tiver)</small><input name="instagram" autocapitalize="none" placeholder="@" maxlength="60"></label>
+      <label>CPF <small>(para pagar você)</small><input name="cpf" inputmode="numeric" maxlength="14" required></label>
+      <label>Chave Pix<input name="pix" autocapitalize="none" maxlength="120" required></label>
+      <label>Cupom que você quer <small>(ex.: MARIA10)</small><input name="cupom" autocapitalize="characters" maxlength="20" style="text-transform:uppercase" required></label>
+      <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="mel">
+      <label class="aceito"><input type="checkbox" name="aceito"><span>Vou marcar as divulgações com #publi e concordo com o <a href="https://passinhospelabiblia.com.br/privacidade.html#parceiras" target="_blank" rel="noopener">uso dos meus dados</a>.</span></label>
+      <p class="insc-msg" role="status"></p>
+      <button type="submit" class="btn">Enviar o meu cadastro</button>
+    </form>
+    <p class="insc-ok" hidden><b>Cadastro recebido!</b> Vou analisar e te chamar no WhatsApp com o seu cupom. Ele só passa a valer depois disso.</p>
   </div>
 </section>
 
@@ -308,7 +330,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
   </div>
 </footer>
 
-<a class="flutua" data-zap href="#" aria-label="Falar com o Renato no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-zap"/></svg><span>Fale comigo</span></a>
+<a class="flutua" data-zap href="#" aria-label="Tirar uma dúvida com o Renato no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-zap"/></svg><span>Tirar dúvida</span></a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="icone-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.07.9.92-2.98-.2-.31a8.2 8.2 0 1 1 6.83 3.71Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.44c.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08c0 1.23.9 2.42 1.02 2.58.12.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.43.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.17-.47-.29Z"/></symbol>
@@ -317,7 +339,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
 <script>
 (function(){
   var NUMERO = '5514981451580';
-  var texto = 'Oi, Renato! Vi o convite do Passinhos pela Bíblia e quero meu cupom de parceria.';
+  var texto = 'Oi, Renato! Vi o convite do Passinhos pela Bíblia e tenho uma dúvida.';
   var link = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto);
   document.querySelectorAll('[data-zap]').forEach(function(a){ a.href = link; a.target = '_blank'; a.rel = 'noopener'; });
   var r = document.getElementById('vendas'), fmt = function(v){ return 'R$ ' + v.toLocaleString('pt-BR'); };
@@ -325,6 +347,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
     document.getElementById('gMes').textContent = fmt(n * 20); document.getElementById('gAno').textContent = fmt(n * 240);
     document.getElementById('fam').textContent = 'São ' + (n * 12).toLocaleString('pt-BR') + ' famílias por ano ouvindo a Bíblia junto com os filhos, por causa da sua indicação.'; }
   r.addEventListener('input', conta); conta();
+  // o cadastro (22/12/2026): entra desligado; o Renato recebe o aviso no WhatsApp e libera
+  var f = document.getElementById('insc'), msg = f.querySelector('.insc-msg'), botao = f.querySelector('button');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var d = { aceito: f.aceito.checked };
+    ['nome','whatsapp','email','instagram','cpf','pix','cupom','site'].forEach(function(k){ d[k] = f.elements[k].value.trim(); });
+    msg.textContent = ''; botao.disabled = true; botao.innerHTML = '<i class="roda" aria-hidden="true"></i> Enviando';
+    var falhou = function(t){ msg.textContent = t; botao.disabled = false; botao.textContent = 'Enviar o meu cadastro'; };
+    fetch('https://app.passinhospelabiblia.com.br/api/inscricao', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function(x){ return x.json(); })
+      .then(function(j){ if (!j.ok) return falhou(j.erro || 'Não deu para enviar. Tente de novo.'); f.hidden = true; var ok = document.querySelector('.insc-ok'); ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
+      .catch(function(){ falhou('Sem conexão agora. Tente de novo em instantes.'); });
+  });
 })();
 </script>
 </body>
