@@ -44,7 +44,7 @@
     if (!url) { b.textContent = b.classList.contains('peq') ? 'Em breve' : 'A compra abre em poucos dias'; }
     b.addEventListener('click', function(ev){
       ev.stopImmediatePropagation();
-      if (url) { if (indo) return; gira(b); window.location.href = destino(); return; }
+      if (url) { etapa(); return; }
       if (dlg && dlg.showModal) dlg.showModal();
     }, true);
   });
@@ -76,10 +76,55 @@
       if (!(novo.desconto > 0 && novo.desconto < PRECO)) return 'invalido';
       cupom = novo;
       if (guardar) { try { localStorage.setItem('passinhos-cupom', JSON.stringify({ codigo: codigo, ate: Date.now() + 30 * 864e5 })); } catch (e) {} }
-      mostra();
+      mostra(); if (caixa) resumo();
       document.querySelectorAll('.cupom-campo').forEach(function(el){ el.hidden = true; });
       return 'ok';
     }).catch(function(){ return 'erro'; });
+  }
+
+  // Etapa antes do pagamento (22/12/2026): a tela de pagamento é do Asaas e não tem campo de cupom. Quem não viu o
+  // "Tenho um cupom" da página pagava o preço cheio e a venda não contava para quem indicou. Todo botão de compra
+  // abre esta caixa: o preço, o campo do cupom à vista e o botão que leva ao pagamento.
+  var caixa = null, el = {};
+  function monta(){
+    var st = document.createElement('style');
+    st.textContent = '#etapa-compra{border:0;border-radius:20px;padding:24px 22px;width:min(92vw,400px);box-sizing:border-box;background:#FFFDF7;color:#2B2A33;font:600 16px/1.45 system-ui,sans-serif;text-align:left}#etapa-compra::backdrop{background:rgba(30,22,10,.6)}#etapa-compra h2{margin:0 0 8px;padding:0;text-align:left;font:900 23px/1.2 Grandstander,system-ui,sans-serif}#etapa-compra p{margin:0;padding:0;text-align:left}#etapa-compra form{margin:0;padding:0}#etapa-compra label{display:block;margin:18px 0 6px;font-weight:800}#etapa-compra .cp-linha{display:flex;gap:8px}#etapa-compra input{flex:1;min-width:0;box-sizing:border-box;font:700 18px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:12px;border:2px solid #B9AE95;border-radius:10px;background:#fff;color:#222}#etapa-compra .cp-aplicar{font:800 15px system-ui,sans-serif;padding:0 16px;border:2px solid #4F7F45;border-radius:10px;background:#fff;color:#4F7F45;cursor:pointer}#etapa-compra .cp-msg{margin-top:8px;min-height:1.4em;font-size:15px;color:#3C6B33}#etapa-compra .cp-msg.ruim{color:#B3261E}#etapa-compra .cp-ir{display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:15px;border:0;border-radius:14px;background:#EDB13B;box-shadow:0 4px 0 #B8801E;color:#2B2A33;font:900 18px Grandstander,system-ui,sans-serif;cursor:pointer}#etapa-compra .cp-voltar{display:block;margin:14px auto 0;border:0;background:none;color:#6E685D;text-decoration:underline;font:600 15px system-ui,sans-serif;cursor:pointer;padding:8px}';
+    document.head.appendChild(st);
+    caixa = document.createElement('dialog'); caixa.id = 'etapa-compra'; caixa.setAttribute('aria-labelledby', 'etapa-titulo');
+    caixa.innerHTML = '<h2 id="etapa-titulo">Antes de pagar</h2><p class="cp-preco"></p>' +
+      (conferir ? '<form novalidate><label for="etapa-cupom">Tem um cupom?</label><div class="cp-linha"><input id="etapa-cupom" type="text" autocomplete="off" autocapitalize="characters" maxlength="30" placeholder="Digite aqui"><button type="submit" class="cp-aplicar">Aplicar</button></div><p class="cp-msg" role="status"></p></form>' : '') +
+      '<button type="button" class="cp-ir" data-comprar-ir>Ir para o pagamento</button><button type="button" class="cp-voltar">Voltar</button>';
+    document.body.appendChild(caixa);
+    el = { preco: caixa.querySelector('.cp-preco'), form: caixa.querySelector('form'), inp: caixa.querySelector('input'), msg: caixa.querySelector('.cp-msg'), ir: caixa.querySelector('.cp-ir') };
+    caixa.querySelector('.cp-voltar').addEventListener('click', function(){ solta(); caixa.close(); });
+    if (el.form) el.form.addEventListener('submit', function(ev){ ev.preventDefault(); confere(); });
+    el.ir.addEventListener('click', function(){
+      if (indo) return;
+      var c = el.inp ? limpa(el.inp.value) : '';
+      // digitou o cupom e tocou direto em pagar: confere antes, para não perder o desconto
+      if (c && (!cupom || cupom.codigo !== c)) { confere().then(function(r){ if (r === 'ok') paga(); }); return; }
+      paga();
+    });
+  }
+  function paga(){ if (indo) return; gira(el.ir); window.location.href = destino(); }
+  function resumo(){
+    var total = PRECO - (cupom ? cupom.desconto : 0);
+    el.preco.innerHTML = '1 ano de Passinhos: <b>R$ ' + inteiro(total) + '</b> à vista ou 12x de R$ ' + reais(total / PARCELAS) + '.';
+    if (cupom && el.inp) { el.inp.value = cupom.codigo; el.msg.className = 'cp-msg'; el.msg.textContent = 'Cupom ' + cupom.codigo + ' aplicado: R$ ' + inteiro(cupom.desconto) + ' de desconto.'; }
+  }
+  function confere(){
+    var c = limpa(el.inp.value); el.inp.value = c; el.msg.className = 'cp-msg';
+    if (c.length < 3) { el.msg.className = 'cp-msg ruim'; el.msg.textContent = 'Digite o código do cupom.'; return Promise.resolve('invalido'); }
+    el.msg.textContent = 'Conferindo...';
+    return aplica(c, true).then(function(r){
+      if (r !== 'ok') { el.msg.className = 'cp-msg ruim'; el.msg.textContent = r === 'invalido' ? 'Esse cupom não existe ou não está valendo. Corrija ou apague para seguir.' : 'Não consegui conferir agora. Tente de novo, ou apague o cupom para seguir.'; }
+      return r;
+    });
+  }
+  function etapa(){
+    if (!caixa) monta();
+    if (!caixa.showModal) { window.location.href = destino(); return; }
+    resumo(); caixa.showModal(); el.ir.focus();
   }
 
   // Campo "Tenho um cupom" ao lado dos botões grandes de compra (a pessoa que ouviu o cupom e não veio pelo link).
