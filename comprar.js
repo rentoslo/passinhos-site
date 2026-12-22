@@ -21,11 +21,30 @@
     if (window.PASSINHOS_VISITANTE) q.push('v=' + window.PASSINHOS_VISITANTE);
     return q.length ? url + (url.indexOf('?') < 0 ? '?' : '&') + q.join('&') : url;
   }
+  // Bolinha girando no botão enquanto o pagamento abre (o sistema leva alguns segundos para criar a cobrança).
+  // Só um toque vale: o segundo criaria outra cobrança. Voltando pela seta do aparelho, o botão volta ao normal.
+  var indo = null, espera = 0;
+  var roda = document.createElement('style');
+  roda.textContent = '.roda{display:inline-block;width:1.05em;height:1.05em;border:.18em solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-.15em;animation:roda .7s linear infinite}.roda+span{margin-left:.55em}@keyframes roda{to{transform:rotate(360deg)}}[data-comprar][aria-busy=true]{cursor:progress;opacity:.92}';
+  document.head.appendChild(roda);
+  function gira(b){
+    indo = { botao: b, texto: b.innerHTML };
+    b.style.minWidth = b.offsetWidth + 'px'; b.setAttribute('aria-busy', 'true');
+    b.innerHTML = '<i class="roda" aria-hidden="true"></i>' + (b.classList.contains('peq') ? '' : '<span>Abrindo o pagamento</span>');
+    b.setAttribute('aria-label', 'Abrindo o pagamento');
+    espera = setTimeout(solta, 30000);
+  }
+  function solta(){
+    clearTimeout(espera); if (!indo) return;
+    var b = indo.botao; b.innerHTML = indo.texto; b.style.minWidth = ''; b.removeAttribute('aria-busy'); b.removeAttribute('aria-label'); indo = null;
+  }
+  window.addEventListener('pageshow', solta);
+
   document.querySelectorAll('[data-comprar]').forEach(function(b){
     if (!url) { b.textContent = b.classList.contains('peq') ? 'Em breve' : 'A compra abre em poucos dias'; }
     b.addEventListener('click', function(ev){
       ev.stopImmediatePropagation();
-      if (url) { window.location.href = destino(); return; }
+      if (url) { if (indo) return; gira(b); window.location.href = destino(); return; }
       if (dlg && dlg.showModal) dlg.showModal();
     }, true);
   });
